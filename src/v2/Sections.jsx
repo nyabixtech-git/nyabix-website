@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { Link } from 'react-router-dom';
-import { technologies, techCategories, getTechByCategory } from '../helpers/techStack';
-import { servicesV2, industries, solutions, techStack, clientsV2, aiBanner } from '../data/homeV2';
-import { caseStudies, testimonials, company } from '../data/content';
+import { techCategories, getTechByCategory } from '../helpers/techStack';
+import { servicesV2, industries, solutions, clientsV2, aiBanner } from '../data/homeV2';
+import { caseStudies, company } from '../data/content';
 import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
@@ -257,6 +257,9 @@ export function SolutionsTech() {
                   src={tech.logo}
                   alt={`${tech.name} logo`}
                   loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
                 />
                 {tech.name}
               </div>

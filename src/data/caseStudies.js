@@ -346,6 +346,66 @@ export const caseStudies = [
     ],
     testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
   },
+  {
+    slug: 'digital-evidence-management',
+    tag: 'Government',
+    title: 'Digital Evidence Management System',
+    body: 'One secure place for investigation videos and files that used to sit on discs and thumb drives.',
+    metric: '1',
+    metricLabel: 'central evidence library',
+    hue: 215,
+    visual: 'web',
+    client: 'Regional Licensing Authority',
+    services: ['Web Development', 'AI Software Development', 'Cloud'],
+    industry: 'Government',
+    timeline: '6 months',
+    platforms: ['Web', 'Android'],
+    summary: 'A secure evidence system for a licensing authority. Investigators upload video, audio and documents to one library, search them by spoken words, and share them with the right people only.',
+    about: [
+      'The authority registers vehicles and licenses drivers across many field offices. Its investigators also look into fraud and misconduct, which means a steady flow of body camera, dashcam and CCTV footage, photos and documents.',
+      'Each officer kept that evidence in their own way. Some used discs, some used thumb drives, some used a folder on an office computer. We built one system to replace all of it, with search, access rules and a full activity log.',
+    ],
+    objectives: [
+      { title: 'One library', body: 'Bring evidence from every office into a single place so nothing depends on one person’s drive.' },
+      { title: 'Find things fast', body: 'Let investigators search inside video and audio, not just by file name.' },
+      { title: 'Control who sees what', body: 'Keep sensitive cases private, including from other investigators, and record every access.' },
+    ],
+    challenges: [
+      { title: 'Evidence spread across offices', body: 'Files lived on discs and drives in different cities. Finding one usually meant calling around and waiting for it to be posted or driven over.' },
+      { title: 'Hard to work together', body: 'Investigators in different cities could not look at the same footage without copying it, and copies drifted out of sync.' },
+      { title: 'Chain of custody', body: 'Nobody could say for sure who had opened or moved a file, which puts its use in court at risk.' },
+      { title: 'Confidential cases', body: 'Internal Affairs cases had to stay hidden from field investigators, but a shared drive had no way to do that.' },
+    ],
+    solution: {
+      intro: 'We built a web library on the authority’s cloud account. Evidence goes in once, gets indexed automatically, and is opened only through the system, where every action is logged.',
+      features: [
+        { title: 'Central repository', body: 'Upload video, audio, images and documents from any office. Files are tagged with case number, date and officer, and stored in one place.', icon: 'layers' },
+        { title: 'Search inside recordings', body: 'Speech is turned into text, so an investigator can type a phrase and jump to the exact moment it was said.', icon: 'search' },
+        { title: 'Role-based access', body: 'Permissions are set per role and per case. Internal Affairs has its own portal, its own workflow and its own logs.', icon: 'lock' },
+        { title: 'Audit trail', body: 'Every view, download, share and edit is recorded with who and when, so the history of each file can be shown in court.', icon: 'shield' },
+      ],
+    },
+    results: [
+      { value: 1, label: 'library replaces discs and drives', text: 'One' },
+      { value: 0, label: 'files passed around on thumb drives', text: 'Zero' },
+      { value: 100, suffix: '%', label: 'of evidence access logged' },
+      { value: 2, label: 'separate portals: field and Internal Affairs' },
+    ],
+    impact: [
+      { title: 'No more scattered files', body: 'Evidence is stored and managed in one place instead of on loose discs and drives.' },
+      { title: 'Less typing, better search', body: 'Automatic transcripts cut manual note-taking and make recordings searchable.' },
+      { title: 'Private stays private', body: 'Access rules keep confidential cases away from people who should not see them.' },
+      { title: 'Evidence you can defend', body: 'The activity log shows who touched each file, which helps keep it usable in court.' },
+      { title: 'Own portal for Internal Affairs', body: 'The team gets a separate space with its own workflow and logs, without a second system to run.' },
+    ],
+    tech: [
+      { category: 'Frontend', items: [{ name: 'React', desc: 'Evidence portal UI' }] },
+      { category: 'Backend', items: [{ name: 'Node.js', desc: 'API and access rules' }, { name: 'PostgreSQL', desc: 'Case data and audit log' }] },
+      { category: 'AI', items: [{ name: 'Speech-to-text', desc: 'Searchable transcripts' }] },
+      { category: 'Cloud & DevOps', items: [{ name: 'Azure', desc: 'Private cloud hosting' }, { name: 'Docker', desc: 'Containerised services' }] },
+    ],
+    testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
+  },
 ];
 
 export const getCaseStudy = (slug) => caseStudies.find((c) => c.slug === slug);

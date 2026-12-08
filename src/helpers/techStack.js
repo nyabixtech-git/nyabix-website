@@ -28,8 +28,8 @@ export const technologies = [
     { name: 'Laravel', category: 'Backend', logo: icon('laravel') },
 
     // Cloud & Data
-    { name: 'AWS', category: 'Cloud & Data', logo: icon('amazonaws') },
-    { name: 'Azure', category: 'Cloud & Data', logo: icon('microsoftazure') },
+    { name: 'AWS', category: 'Cloud & Data', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Aws_logo.svg' },
+    { name: 'Azure', category: 'Cloud & Data', logo: 'https://svgl.app/library/azure.svg' },
     { name: 'Google Cloud', category: 'Cloud & Data', logo: icon('googlecloud') },
     { name: 'Docker', category: 'Cloud & Data', logo: icon('docker') },
     { name: 'Kubernetes', category: 'Cloud & Data', logo: icon('kubernetes') },
