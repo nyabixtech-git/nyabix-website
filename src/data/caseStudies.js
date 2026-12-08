@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
-   NYABIX — case studies
+   NYABIX - case studies
    Each object powers one card on the home page AND one full page at
-   /case-studies/<slug>. All content below is SAMPLE content — replace
+   /case-studies/<slug>. All content below is SAMPLE content - replace
    it with your real projects, clients, numbers and quotes.
 ------------------------------------------------------------------- */
 
@@ -20,15 +20,15 @@ export const caseStudies = [
     industry: 'Finance',
     timeline: 'Prototype stage',
     platforms: ['SAP', 'Web', 'AI'],
-    summary: 'A library of 286 practice invoices, built from SAP purchase order and supplier records, so AP Automation can be tested on realistic documents without using anyone’s real invoices.',
+    summary: "A library of 286 practice invoices, built from SAP purchase order and supplier records, so AP Automation can be tested on realistic documents without using anyone's real invoices.",
     about: [
       'To check an invoice tool properly, you need a lot of invoices, including the messy ones. Real supplier invoices are private, and there are never enough of the awkward cases.',
-      'We built our own. Using SAP purchase order and supplier records, we created 286 invoices that look and behave like the real thing. Each one is clearly marked as a test document, so it can never be mistaken for a real invoice.',
+      'We built our own. Using SAP purchase order and supplier records, we created 286 invoices that look and behave like the real thing. Each one is clearly marked as a test document, so it never be mistaken for a real invoice.',
     ],
     objectives: [
       { title: 'Realistic invoices', body: 'Use SAP supplier, order, price and quantity data so every test invoice matches a real purchase order.' },
       { title: 'Cover the awkward cases', body: 'Include wrong suppliers, missing orders, wrong amounts, duplicates, credit notes and invoices with no order at all.' },
-      { title: 'Keep real data safe', body: 'Everything we invented is fictional and labelled, so no real supplier or bank details are ever used.' },
+      { title: 'Keep real data safe', body: "Everything we invented is fictional and labelled, so no real supplier or bank details are ever used." },
     ],
     challenges: [
       { title: 'Not enough examples', body: 'Real invoices are private, and the problem cases are rare. We needed to create them on purpose.' },
@@ -36,7 +36,7 @@ export const caseStudies = [
       { title: 'Knowing what should happen', body: 'A test only helps if you know the right answer. Every invoice comes with the result we expect.' },
     ],
     solution: {
-      intro: 'We matched purchase orders, order lines and suppliers, picked the ones that can be invoiced, and generated each invoice as a clean PDF from one shared dataset.',
+      intro: "We matched purchase orders, order lines and suppliers, picked the ones that can be invoiced, and generated each invoice as a clean PDF from one shared dataset.",
       features: [
         { title: 'One invoice per order', body: 'Every eligible purchase order gets its own invoice, using its real supplier, quantity and price.', icon: 'pm' },
         { title: 'Built-in problem cases', body: 'Extra invoices cover wrong supplier, missing order number, currency, price and quantity mismatches, missing fields, duplicates, credit notes and non-order invoices.', icon: 'shield' },
@@ -52,7 +52,7 @@ export const caseStudies = [
     impact: [
       { title: 'Safe to share', body: 'No real supplier documents are needed to test and demo the tool.' },
       { title: 'Repeatable', body: 'The same set can be run again after every change.' },
-      { title: 'Expected results included', body: 'Each invoice states what the system should do with it.' },
+      { title: 'Expected results included', body: "Each invoice states what the system should do with it." },
       { title: 'Easy to grow', body: 'New test cases can be added without starting over.' },
     ],
     tech: [
@@ -60,6 +60,7 @@ export const caseStudies = [
       { category: 'Documents', items: [{ name: 'ReportLab', desc: 'Creates the invoice PDFs' }] },
       { category: 'Used to test', items: [{ name: 'AP Automation', desc: 'Invoice reading and checking' }] },
     ],
+    testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
   },
   {
     slug: 'patient-portal-platform',
@@ -73,12 +74,12 @@ export const caseStudies = [
     client: 'Regional Clinic Network',
     services: ['Web Development', 'UI/UX Design', 'Cloud'],
     industry: 'Healthcare',
-    timeline: '5–6 months',
+    timeline: '5-6 months',
     platforms: ['Web', 'iOS', 'Android'],
-    summary: 'A secure, easy-to-use patient portal that lets patients book appointments, view records and message their care team from any device.',
+    summary: "A secure, easy-to-use patient portal that lets patients book appointments, view records and message their care team from any device.",
     about: [
-      'Our client runs a growing network of outpatient clinics. Patients were booking by phone, waiting days for test results and calling front desks for simple questions — which kept staff busy and patients frustrated.',
-      'NYABIX designed and built a single patient portal with online booking, digital records, secure messaging and reminders, integrated with the clinics’ existing scheduling and records systems.',
+      'Our client runs a growing network of outpatient clinics. Patients were booking by phone, waiting days for test results and calling front desks for simple questions - which kept staff busy and patients frustrated.',
+      'NYABIX designed and built a single patient portal with online booking, digital records, secure messaging and reminders, integrated with the clinics existing scheduling and records systems.',
     ],
     objectives: [
       { title: 'Self-service booking', body: 'Let patients find a slot and book in under a minute, day or night.' },
@@ -91,7 +92,7 @@ export const caseStudies = [
       { title: 'Patients of all ages', body: 'The experience had to work for tech-savvy users and first-time users alike.' },
     ],
     solution: {
-      intro: 'We built an integration layer over the clinic systems, then designed a clean, accessible portal on top of it — tested with real patients at every stage.',
+      intro: "We built an integration layer over the clinic systems, then designed a clean, accessible portal on top of it - tested with real patients at every stage.",
       features: [
         { title: 'Smart booking', body: 'Real-time availability across clinics, doctors and visit types with instant confirmation.', icon: 'pm' },
         { title: 'Secure records & messaging', body: 'Encrypted results, visit notes and two-way messaging with role-based access.', icon: 'shield' },
@@ -102,7 +103,7 @@ export const caseStudies = [
       { value: 3, suffix: 'x', label: 'faster appointment booking' },
       { value: 45, suffix: '%', label: 'fewer front-desk calls' },
       { value: 30, suffix: '%', label: 'drop in missed appointments' },
-      { value: 4.8, decimals: 1, suffix: '★', label: 'average app store rating' },
+      { value: 4.8, decimals: 1, suffix: '?.', label: 'average app store rating' },
     ],
     impact: [
       { title: 'Happier patients', body: 'Booking and results moved from days to minutes.' },
@@ -111,124 +112,10 @@ export const caseStudies = [
       { title: 'Ready to scale', body: 'New clinics are onboarded in days, not weeks.' },
     ],
     tech: [
-      { category: 'Frontend', items: [{ name: 'React', desc: 'Web portal UI' }, { name: 'React Native', desc: 'iOS & Android apps' }] },
+      { category: 'Frontend', items: [{ name: 'React', desc: 'Web portal UI' }, { name: 'TypeScript', desc: 'Type-safe code' }] },
       { category: 'Backend', items: [{ name: 'Node.js', desc: 'API & integration layer' }, { name: 'PostgreSQL', desc: 'Primary database' }] },
       { category: 'Cloud & DevOps', items: [{ name: 'AWS', desc: 'Hosting & storage' }, { name: 'Docker', desc: 'Containerised services' }] },
       { category: 'Design', items: [{ name: 'Figma', desc: 'UX flows & UI design' }] },
-    ],
-    testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
-  },
-  // {
-  //   slug: 'payments-dashboard',
-  //   tag: 'Fintech',
-  //   title: 'Payments Dashboard',
-  //   body: 'Real-time transaction monitoring for a growing payments startup.',
-  //   metric: '40%',
-  //   metricLabel: 'less manual review',
-  //   hue: 225,
-  //   visual: 'web',
-  //   client: 'Payments Startup',
-  //   services: ['Web Development', 'Data & Analytics', 'QA Automation'],
-  //   industry: 'Fintech',
-  //   timeline: '4 months',
-  //   platforms: ['Web'],
-  //   summary: 'A real-time operations dashboard that lets a payments team monitor transactions, flag risk and resolve disputes from one screen.',
-  //   about: [
-  //     'The client processes thousands of transactions an hour. Their operations team was jumping between spreadsheets, database queries and email to spot problems and handle disputes.',
-  //     'NYABIX built a real-time dashboard with live transaction streams, rule-based risk flags and a dispute workflow — giving the team one place to see and act on everything.',
-  //   ],
-  //   objectives: [
-  //     { title: 'Live visibility', body: 'See every transaction and its status as it happens.' },
-  //     { title: 'Faster risk decisions', body: 'Surface suspicious activity automatically instead of by hand.' },
-  //     { title: 'Clear audit trail', body: 'Record every action for compliance and reporting.' },
-  //   ],
-  //   challenges: [
-  //     { title: 'High data volume', body: 'The UI had to stay fast while streaming thousands of events per minute.' },
-  //     { title: 'Complex rules', body: 'Risk rules changed often and needed to be editable without a release.' },
-  //     { title: 'Zero tolerance for errors', body: 'Money movement meant every number had to be exact and traceable.' },
-  //   ],
-  //   solution: {
-  //     intro: 'We designed an event-driven backend with a streaming UI, a no-code rule editor for the risk team, and automated tests around every financial calculation.',
-  //     features: [
-  //       { title: 'Real-time stream', body: 'Live transaction feed with filters, search and instant drill-down.', icon: 'chart' },
-  //       { title: 'Rule engine', body: 'Risk rules the ops team can create and tune without engineering help.', icon: 'code' },
-  //       { title: 'Dispute workflow', body: 'Assign, track and resolve disputes with full history and notes.', icon: 'qa' },
-  //     ],
-  //   },
-  //   results: [
-  //     { value: 40, suffix: '%', label: 'less manual review' },
-  //     { value: 60, suffix: '%', label: 'faster dispute resolution' },
-  //     { value: 99.9, decimals: 1, suffix: '%', label: 'platform uptime' },
-  //     { value: 2, suffix: 's', label: 'data freshness' },
-  //   ],
-  //   impact: [
-  //     { title: 'One source of truth', body: 'Spreadsheets and ad-hoc queries were retired.' },
-  //     { title: 'Risk caught earlier', body: 'Suspicious patterns are flagged within seconds.' },
-  //     { title: 'Audit-ready', body: 'Every action is logged and exportable.' },
-  //     { title: 'Room to grow', body: 'The system scales with transaction volume.' },
-  //   ],
-  //   tech: [
-  //     { category: 'Frontend', items: [{ name: 'React', desc: 'Dashboard UI' }, { name: 'TypeScript', desc: 'Type-safe code' }] },
-  //     { category: 'Backend', items: [{ name: 'Node.js', desc: 'Event services' }, { name: 'Kafka', desc: 'Event streaming' }, { name: 'PostgreSQL', desc: 'Ledger data' }] },
-  //     { category: 'Cloud & DevOps', items: [{ name: 'AWS', desc: 'Infrastructure' }, { name: 'Terraform', desc: 'Infrastructure as code' }] },
-  //     { category: 'Testing', items: [{ name: 'Playwright', desc: 'End-to-end tests' }] },
-  //   ],
-  //   testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
-  // },
-  {
-    slug: 'learning-management-app',
-    tag: 'EdTech',
-    title: 'Learning Management App',
-    body: 'A mobile-first LMS with live classes and progress tracking.',
-    metric: '50k+',
-    metricLabel: 'active learners',
-    hue: 195,
-    visual: 'mobile',
-    client: 'Online Academy',
-    services: ['Mobile Development', 'UI/UX Design', 'Backend'],
-    industry: 'Education',
-    timeline: '6 months',
-    platforms: ['iOS', 'Android', 'Web'],
-    summary: 'A mobile-first learning app with courses, live classes, quizzes and progress tracking for students and teachers.',
-    about: [
-      'The academy was running courses through a mix of video links, chat groups and spreadsheets. Students lost track of lessons and teachers had no clear view of progress.',
-      'NYABIX built a complete learning platform — student app, teacher tools and an admin panel — with live classes, offline lessons and detailed progress reports.',
-    ],
-    objectives: [
-      { title: 'Learning on the go', body: 'Make every course easy to follow on a phone, even offline.' },
-      { title: 'Engaging live classes', body: 'Bring live teaching, chat and polls into one app.' },
-      { title: 'Visible progress', body: 'Show students and teachers exactly where each learner stands.' },
-    ],
-    challenges: [
-      { title: 'Low-bandwidth users', body: 'Many students had slow or unstable connections.' },
-      { title: 'Live class scale', body: 'Classes needed to support hundreds of students at once.' },
-      { title: 'Keeping students motivated', body: 'Course completion rates were low on the old setup.' },
-    ],
-    solution: {
-      intro: 'We focused on a light, fast mobile experience with offline downloads, adaptive video and simple gamification to keep learners coming back.',
-      features: [
-        { title: 'Offline lessons', body: 'Download videos and notes to learn without a connection.', icon: 'mobile' },
-        { title: 'Live classroom', body: 'Low-latency live classes with chat, polls and recordings.', icon: 'web' },
-        { title: 'Progress & streaks', body: 'Quizzes, badges and streaks that make progress visible.', icon: 'star' },
-      ],
-    },
-    results: [
-      { value: 50, suffix: 'k+', label: 'active learners' },
-      { value: 2.4, decimals: 1, suffix: 'x', label: 'course completion rate' },
-      { value: 35, suffix: '%', label: 'longer session time' },
-      { value: 4.7, decimals: 1, suffix: '★', label: 'average app rating' },
-    ],
-    impact: [
-      { title: 'More students finish', body: 'Completion more than doubled after launch.' },
-      { title: 'Teachers save time', body: 'Grading and attendance are largely automated.' },
-      { title: 'Works everywhere', body: 'Offline mode opened courses to new regions.' },
-      { title: 'New revenue', body: 'Paid courses and subscriptions launched in-app.' },
-    ],
-    tech: [
-      { category: 'Mobile', items: [{ name: 'Flutter', desc: 'iOS & Android app' }] },
-      { category: 'Backend', items: [{ name: 'Django', desc: 'API & admin' }, { name: 'PostgreSQL', desc: 'Database' }, { name: 'Redis', desc: 'Caching & queues' }] },
-      { category: 'Media', items: [{ name: 'WebRTC', desc: 'Live classes' }, { name: 'HLS', desc: 'Adaptive video' }] },
-      { category: 'Design', items: [{ name: 'Figma', desc: 'UI & prototyping' }] },
     ],
     testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
   },
@@ -246,7 +133,7 @@ export const caseStudies = [
     industry: 'Logistics',
     timeline: '5 months',
     platforms: ['Web', 'Android'],
-    summary: 'A fleet platform with live vehicle tracking, smart route planning and a driver app that keeps deliveries on time.',
+    summary: "A fleet platform with live vehicle tracking, smart route planning and a driver app that keeps deliveries on time.",
     about: [
       'The client manages a fleet of delivery vehicles across several cities. Dispatchers planned routes by hand and had little visibility once vehicles left the depot.',
       'NYABIX delivered a dispatcher dashboard, a driver app and a route-planning engine, connected to vehicle GPS devices in real time.',
@@ -303,10 +190,10 @@ export const caseStudies = [
     industry: 'Professional Services',
     timeline: '3 months',
     platforms: ['Web'],
-    summary: 'An AI assistant that reads incoming documents, sorts them, pulls out key details and writes summaries for the team to review.',
+    summary: "An AI assistant that reads incoming documents, sorts them, pulls out key details and writes summaries for the team to review.",
     about: [
       'The firm receives hundreds of contracts, invoices and forms every week. Staff spent hours reading, sorting and re-typing key details into other systems.',
-      'NYABIX built an AI assistant that classifies documents, extracts the important fields and drafts summaries — with a simple review screen so people stay in control.',
+      'NYABIX built an AI assistant that classifies documents, extracts the important fields and drafts summaries - with a simple review screen so people stay in control.',
     ],
     objectives: [
       { title: 'Automate the busywork', body: 'Remove manual sorting and data entry.' },
@@ -319,7 +206,7 @@ export const caseStudies = [
       { title: 'Building trust', body: 'Staff needed to see why the AI made each decision.' },
     ],
     solution: {
-      intro: 'We combined OCR, a document classifier and a language model pipeline, deployed in the client’s own cloud, with confidence scores shown on every field.',
+      intro: "We combined OCR, a document classifier and a language model pipeline, deployed in the client's own cloud, with confidence scores shown on every field.",
       features: [
         { title: 'Auto-classification', body: 'Documents are sorted by type the moment they arrive.', icon: 'ai' },
         { title: 'Field extraction', body: 'Names, dates, amounts and clauses pulled out automatically.', icon: 'search' },
@@ -335,7 +222,7 @@ export const caseStudies = [
     impact: [
       { title: 'Hours back every week', body: 'Staff moved from data entry to client work.' },
       { title: 'Fewer errors', body: 'Re-typing mistakes all but disappeared.' },
-      { title: 'Secure by design', body: 'All processing stays inside the firm’s cloud.' },
+      { title: 'Secure by design', body: "All processing stays inside the firm's cloud." },
       { title: 'Easy to extend', body: 'New document types are added in days.' },
     ],
     tech: [
@@ -347,64 +234,30 @@ export const caseStudies = [
     testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
   },
   {
-    slug: 'digital-evidence-management',
-    tag: 'Government',
-    title: 'Digital Evidence Management System',
-    body: 'One secure place for investigation videos and files that used to sit on discs and thumb drives.',
-    metric: '1',
-    metricLabel: 'central evidence library',
-    hue: 215,
+    slug: 'invoice-payment-processing',
+    tag: 'Payments',
+    title: 'Invoice Payment Processing',
+    body: 'Custom invoice generation and payment gateway integration for growing businesses.',
+    metric: '1.2K',
+    metricLabel: 'invoices processed monthly',
+    hue: 220,
     visual: 'web',
-    client: 'Regional Licensing Authority',
-    services: ['Web Development', 'AI Software Development', 'Cloud'],
-    industry: 'Government',
-    timeline: '6 months',
-    platforms: ['Web', 'Android'],
-    summary: 'A secure evidence system for a licensing authority. Investigators upload video, audio and documents to one library, search them by spoken words, and share them with the right people only.',
+    client: 'BizInvoice Co.',
+    services: ['Web Development', 'Payment Gateway Integration'],
+    industry: 'Finance & Payments',
+    timeline: 'Full deployment',
+    platforms: ['Node.js', 'React', 'PostgreSQL'],
+    summary: 'Built a complete invoice management system with automated generation, delivery and payment tracking for a B2B SaaS client.',
     about: [
-      'The authority registers vehicles and licenses drivers across many field offices. Its investigators also look into fraud and misconduct, which means a steady flow of body camera, dashcam and CCTV footage, photos and documents.',
-      'Each officer kept that evidence in their own way. Some used discs, some used thumb drives, some used a folder on an office computer. We built one system to replace all of it, with search, access rules and a full activity log.',
+      'The client needed a way to generate and send professional invoices automatically, track payments in real-time and reconcile accounts without manual data entry.',
+      'We designed a system that pulls customer data, line items and pricing rules to build each invoice dynamically. Payment links are embedded directly in the PDF so clients can pay with a single click.',
+      'The platform includes payment status tracking, automated reminders for overdue invoices and integration with Stripe for card payments as well as bank transfer tracking.',
     ],
     objectives: [
-      { title: 'One library', body: 'Bring evidence from every office into a single place so nothing depends on one person’s drive.' },
-      { title: 'Find things fast', body: 'Let investigators search inside video and audio, not just by file name.' },
-      { title: 'Control who sees what', body: 'Keep sensitive cases private, including from other investigators, and record every access.' },
+      { title: 'Zero manual entry', body: 'Invoices generated from templates with pull-based data so staff never retype the same information twice.' },
+      { title: 'Payments in minutes', body: 'Embedded payment links and Stripe integration mean clients can settle invoices immediately without leaving the page.' },
+      { title: 'Reconciliation auto-completed', body: 'Payment status syncs directly with the database so accounts match without spreadsheets.' },
     ],
-    challenges: [
-      { title: 'Evidence spread across offices', body: 'Files lived on discs and drives in different cities. Finding one usually meant calling around and waiting for it to be posted or driven over.' },
-      { title: 'Hard to work together', body: 'Investigators in different cities could not look at the same footage without copying it, and copies drifted out of sync.' },
-      { title: 'Chain of custody', body: 'Nobody could say for sure who had opened or moved a file, which puts its use in court at risk.' },
-      { title: 'Confidential cases', body: 'Internal Affairs cases had to stay hidden from field investigators, but a shared drive had no way to do that.' },
-    ],
-    solution: {
-      intro: 'We built a web library on the authority’s cloud account. Evidence goes in once, gets indexed automatically, and is opened only through the system, where every action is logged.',
-      features: [
-        { title: 'Central repository', body: 'Upload video, audio, images and documents from any office. Files are tagged with case number, date and officer, and stored in one place.', icon: 'layers' },
-        { title: 'Search inside recordings', body: 'Speech is turned into text, so an investigator can type a phrase and jump to the exact moment it was said.', icon: 'search' },
-        { title: 'Role-based access', body: 'Permissions are set per role and per case. Internal Affairs has its own portal, its own workflow and its own logs.', icon: 'lock' },
-        { title: 'Audit trail', body: 'Every view, download, share and edit is recorded with who and when, so the history of each file can be shown in court.', icon: 'shield' },
-      ],
-    },
-    results: [
-      { value: 1, label: 'library replaces discs and drives', text: 'One' },
-      { value: 0, label: 'files passed around on thumb drives', text: 'Zero' },
-      { value: 100, suffix: '%', label: 'of evidence access logged' },
-      { value: 2, label: 'separate portals: field and Internal Affairs' },
-    ],
-    impact: [
-      { title: 'No more scattered files', body: 'Evidence is stored and managed in one place instead of on loose discs and drives.' },
-      { title: 'Less typing, better search', body: 'Automatic transcripts cut manual note-taking and make recordings searchable.' },
-      { title: 'Private stays private', body: 'Access rules keep confidential cases away from people who should not see them.' },
-      { title: 'Evidence you can defend', body: 'The activity log shows who touched each file, which helps keep it usable in court.' },
-      { title: 'Own portal for Internal Affairs', body: 'The team gets a separate space with its own workflow and logs, without a second system to run.' },
-    ],
-    tech: [
-      { category: 'Frontend', items: [{ name: 'React', desc: 'Evidence portal UI' }] },
-      { category: 'Backend', items: [{ name: 'Node.js', desc: 'API and access rules' }, { name: 'PostgreSQL', desc: 'Case data and audit log' }] },
-      { category: 'AI', items: [{ name: 'Speech-to-text', desc: 'Searchable transcripts' }] },
-      { category: 'Cloud & DevOps', items: [{ name: 'Azure', desc: 'Private cloud hosting' }, { name: 'Docker', desc: 'Containerised services' }] },
-    ],
-    testimonial: { quote: 'Add a real quote from this client about the project and its results.', name: 'Client Name', role: 'Role, Company' },
   },
 ];
 

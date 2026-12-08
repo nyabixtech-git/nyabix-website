@@ -286,11 +286,6 @@ export function Reviews() {
       style: { width: "150px", height: "65px" },
     },
     {
-      name: "Saudi Cargo",
-      logo: "/nyabix-website/saudi-cargo-logo.svg.webp",
-      style: { width: "170px", height: "75px" },
-    },
-    {
       name: "Indus Motors (IMC)",
       logo: "/nyabix-website/indus-motors-logo.jfif",
       style: { width: "145px", height: "70px" },
@@ -310,8 +305,10 @@ export function Reviews() {
           <Reveal variant="left">
             <span className="eyebrow">Our Clients</span>
             <h2 className="v2-h2">
-              Trusted by <span className="grad-text">Industry Leaders</span>
+              Trusted by <span className="grad-text">industry leaders</span>
             </h2>
+          </Reveal>
+          <Reveal variant="right">
             <p>
               Building meaningful partnerships through technology,
               innovation, and reliable digital solutions.
@@ -322,11 +319,11 @@ export function Reviews() {
         <div className="clients-marquee">
           <div className="clients-track">
 
-            {[1, 2].map((group) => (
+            {[1, 2, 3, 4].map((group) => (
               <div
                 className="clients-group"
                 key={group}
-                aria-hidden={group === 2 ? "true" : undefined}
+                aria-hidden={group === 1 ? undefined : "true"}
               >
                 {clients.map((client) => (
                   <div className="clients-logo" key={client.name}>
@@ -338,9 +335,6 @@ export function Reviews() {
                         ...client.style,
                         objectFit: "contain",
                         display: "block",
-                        filter: "none",
-                        opacity: 1,
-                        transition: "transform 0.3s ease, filter 0.3s ease",
                       }}
                     />
                   </div>

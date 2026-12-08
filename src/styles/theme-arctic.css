@@ -4,68 +4,83 @@
    To go back to the dark theme, remove the import of this file in App.jsx.
    ===================================================================== */
 :root {
-  --ice: #eaf4ff;
-  --ice-2: #f3f8ff;
+  --ice: #eef5ff;
+  --ice-2: #f5f9ff;
   --bg-soft: #f3f8ff;
-  --line: #e2ebf7;
-  --arctic-grad: linear-gradient(135deg, #eaf4ff 0%, #ffffff 60%, #f3f8ff 100%);
-  --soft-shadow: 0 24px 50px -24px rgba(7, 64, 160, .28);
+  --line: #dbe6f7;
+  --line-2: #c3d6f2;
+  --arctic-grad: linear-gradient(135deg, #eef5ff 0%, #ffffff 55%, #f4f9ff 100%);
+  --soft-shadow: 0 24px 50px -24px rgba(20, 60, 140, .28);
 }
 
 /* Readable gradient text on light backgrounds */
 .v2-hl, .cs-hl { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Header ---------- */
-.hd-strip { background: linear-gradient(90deg, #eaf4ff, #dcecff); color: var(--ink); }
+.hd-strip { background: linear-gradient(90deg, var(--ice), #e2eeff); color: var(--ink); }
 .hd-strip p { color: var(--ink-2); }
 .hd-strip p b { color: var(--ink); }
 .hd-strip__link { color: var(--blue-600); }
-.hd-strip__x { background: rgba(7, 89, 214, .1); color: var(--ink); }
+.hd-strip__x { background: rgba(47, 107, 255, .1); color: var(--ink); }
 .hd__cta { background: var(--grad); box-shadow: var(--shadow-blue); }
-.hd__cta::before { background: var(--navy-900); }
+.hd__cta::before { background: var(--blue-800); }
 
-/* ---------- Hero slider ---------- */
+/* ---------- Hero slider: original-colour photo; copy sits on an ice glass panel ---------- */
 .hs { background: var(--arctic-grad); color: var(--ink); }
-.hs__glow {
+.hs__photo { filter: none; }
+.hs__photo.is-active { opacity: 1; }
+.hs__scrim {
   background:
-    radial-gradient(55% 70% at 80% 35%, hsl(var(--hue) 95% 70% / .35), transparent 70%),
-    radial-gradient(40% 50% at 0% 100%, rgba(7, 137, 255, .12), transparent 70%);
+    linear-gradient(180deg, rgba(246,250,255,.22) 0%, rgba(246,250,255,0) 16%, rgba(246,250,255,0) 76%, rgba(246,250,255,.6) 100%);
 }
-.hs__mesh { background-image: radial-gradient(rgba(7, 89, 214, .16) 1px, transparent 1px); }
-.hs__kicker { background: #fff; border-color: var(--line); color: var(--blue-600); box-shadow: 0 6px 16px -10px rgba(7, 64, 160, .35); }
-.hs__copy p { color: var(--ink-2); }
-.hs .btn--ghost, .cs-hero .btn--ghost { color: var(--ink); border-color: #c8d7ec; background: #fff; }
+.hs__glow, .hs__mesh { display: none; }
+.hs__copy {
+  position: relative;
+  max-width: 580px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, rgba(255,255,255,.9), rgba(240,247,255,.78));
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow: 0 34px 64px -34px rgba(12, 42, 107, .45);
+  backdrop-filter: blur(12px) saturate(1.04);
+  -webkit-backdrop-filter: blur(12px) saturate(1.04);
+}
+.hs h1 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; margin-top: 16px; }
+.hs__kicker { padding: 6px 12px; font-size: 12px; background: #fff; border-color: var(--line); color: var(--blue-600); box-shadow: 0 6px 16px -10px rgba(20, 60, 140, .35); }
+.hs__copy p { margin-top: 16px; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); }
+.hs__ctas { margin-top: 24px; }
+.hs .btn--ghost, .cs-hero .btn--ghost { color: var(--ink); border-color: var(--line-2); background: rgba(255,255,255,.75); }
 .hs .btn--ghost:hover, .cs-hero .btn--ghost:hover { border-color: var(--blue-500); color: var(--blue-700); background: #fff; }
 .hs__dot { color: var(--ink-3); }
 .hs__dot.is-active, .hs__dot:hover { color: var(--ink); }
-.hs__dot i { background: #d5e3f5; }
+.hs__dot i { background: var(--line); }
 .hs__dot i b { background: var(--grad); }
 .hs__count { color: var(--ink-3); }
 .hs__count b { color: var(--ink); }
-.hs__arrows button { border-color: #c8d7ec; color: var(--ink); background: #fff; }
-.hs__arrows button:hover { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+.hs__arrows button { border-color: var(--line-2); color: var(--ink); background: rgba(255,255,255,.8); }
+.hs__arrows button:hover { background: var(--blue-700); border-color: var(--blue-700); color: #fff; }
 .art-chip { box-shadow: 0 20px 40px -18px rgba(4, 11, 36, .3); border: 1px solid var(--line); }
-.art-code, .art-phone, .art-win { box-shadow: 0 40px 70px -30px rgba(7, 40, 110, .45); }
-.art-ai__ring { border-color: rgba(7, 89, 214, .3); }
-.art-ai__ring--2 { border-color: rgba(7, 89, 214, .15); }
-.art-ai__node { background: var(--blue-500); box-shadow: 0 0 14px rgba(7, 137, 255, .6); }
+.art-code, .art-phone, .art-win { box-shadow: 0 40px 70px -30px rgba(12, 42, 107, .45); }
+.art-ai__ring { border-color: rgba(47, 107, 255, .3); }
+.art-ai__ring--2 { border-color: rgba(47, 107, 255, .15); }
+.art-ai__node { background: var(--blue-500); box-shadow: 0 0 14px rgba(47, 107, 255, .6); }
 .art-ai__core { box-shadow: 0 30px 60px -20px hsl(var(--hue) 95% 45% / .6); }
-.art--team::before { border-color: rgba(7, 89, 214, .25); }
-.art-team__avatar { box-shadow: 0 14px 28px -12px rgba(7, 40, 110, .45); border: 1px solid var(--line); }
+.art--team::before { border-color: rgba(47, 107, 255, .25); }
+.art-team__avatar { box-shadow: 0 14px 28px -12px rgba(12, 42, 107, .45); border: 1px solid var(--line); }
 
 /* ---------- AI band ---------- */
-.v2-ai__box { background: linear-gradient(135deg, #eaf4ff 0%, #ffffff 70%); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--soft-shadow); }
-.v2-ai__grid { background-image: linear-gradient(rgba(7, 89, 214, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(7, 89, 214, .07) 1px, transparent 1px); }
-.v2-ai__orb { background: radial-gradient(circle, rgba(7, 137, 255, .22), transparent 65%); }
+.v2-ai__box { background: linear-gradient(135deg, var(--ice) 0%, #ffffff 70%); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--soft-shadow); }
+.v2-ai__grid { background-image: linear-gradient(rgba(47, 107, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 107, 255, .08) 1px, transparent 1px); }
+.v2-ai__orb { background: radial-gradient(circle, rgba(47, 107, 255, .22), transparent 65%); }
 .v2-ai__kicker { color: var(--blue-600); }
 .v2-ai p { color: var(--ink-2); }
-.v2-ai__list li { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: 0 8px 20px -14px rgba(7, 64, 160, .35); }
+.v2-ai__list li { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: 0 8px 20px -14px rgba(20, 60, 140, .35); }
 .v2-ai__list li:hover { background: var(--ice); }
-.v2-ai__list svg { color: #12b76a; }
+.v2-ai__list svg { color: var(--green); }
 
 /* ---------- Solutions + tech stack (was dark) ---------- */
 .v2-sol { background: var(--ice-2); color: var(--ink); }
-.v2-sol__glow { background: radial-gradient(50% 60% at 100% 0%, rgba(7, 137, 255, .12), transparent 70%); }
+.v2-sol__glow { background: radial-gradient(50% 60% at 100% 0%, rgba(47, 107, 255, .14), transparent 70%); }
 .v2-sol__intro p { color: var(--ink-2); }
 .v2-sol__tile { background: #fff; border-color: var(--line); color: var(--ink); }
 .v2-sol__tile svg { color: var(--blue-600); }
@@ -83,19 +98,43 @@
 
 /* ---------- Contact (was dark) ---------- */
 .v2-contact { background: var(--arctic-grad); color: var(--ink); }
-.v2-contact::before { background: radial-gradient(circle, rgba(7, 137, 255, .14), transparent 60%); }
+.v2-contact::before { background: radial-gradient(circle, rgba(47, 107, 255, .16), transparent 60%); }
 .v2-contact__info > p { color: var(--ink-2); }
 .v2-contact__info li > span { background: #fff; color: var(--blue-600); border: 1px solid var(--line); }
 .v2-contact__info small { color: var(--ink-3); }
 .v2-contact__info a:hover { color: var(--blue-600); }
 .v2-contact__card { box-shadow: var(--soft-shadow); border: 1px solid var(--line); }
 
-/* ---------- Footer: soft navy to anchor the light page ---------- */
-.ft { background: #0b1430; }
+/* ---------- Footer: icy wash to close the light page ---------- */
+.ft {
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(47, 107, 255, .1), transparent 60%),
+    linear-gradient(180deg, #f4f9ff 0%, #e9f2ff 100%);
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+}
+.ft__cta { border-bottom-color: var(--line); }
+.ft__cta h2 { color: var(--ink); }
+.ft__logo { border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.ft__brand p { color: var(--ink-2); }
+.ft__contact svg { color: var(--blue-500); }
+.ft__contact a:hover { color: var(--blue-700); }
+.ft__col h4 { color: var(--ink); }
+.ft__col a:hover { color: var(--blue-700); }
+.ft__locs { border-top-color: var(--line); }
+.ft__locs > span { color: var(--ink-3); }
+.ft__locs b { background: #fff; border-color: var(--line); color: var(--ink-2); }
+.ft__locs b:hover { background: var(--blue-500); border-color: var(--blue-500); color: #fff; }
+.ft__locs svg { color: var(--blue-500); }
+.ft__bottom { border-top-color: var(--line); color: var(--ink-3); }
+.ft__legal a:hover { color: var(--blue-700); }
+.ft__social a { border-color: var(--line-2); color: var(--ink-2); background: #fff; }
+.ft__social a:hover { background: var(--grad); border-color: transparent; color: #fff; }
+.ft .to-top { box-shadow: var(--shadow); }
 
 /* ---------- Case study pages ---------- */
 .cs-hero { background: var(--arctic-grad); color: var(--ink); }
-.cs-hero__grid { background-image: linear-gradient(rgba(7, 89, 214, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(7, 89, 214, .06) 1px, transparent 1px); }
+.cs-hero__grid { background-image: linear-gradient(rgba(47, 107, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 107, 255, .08) 1px, transparent 1px); }
 .cs-hero__orb { opacity: .22; }
 .cs-crumbs { color: var(--ink-3); }
 .cs-crumbs a:hover { color: var(--ink); }
@@ -114,7 +153,7 @@
 .cs-challenge-list li { background: var(--ice-2); border-color: var(--line); }
 .cs-challenge-list li.is-visible:hover { background: #fff; border-color: var(--blue-300); box-shadow: var(--soft-shadow); }
 .cs-challenge-list p { color: var(--ink-3); }
-.cs-challenge__num { color: rgba(7, 89, 214, .09); }
+.cs-challenge__num { color: rgba(47, 107, 255, .09); }
 
 .cs-results { background: var(--arctic-grad); color: var(--ink); }
 .cs-results__glow { display: none; }
@@ -123,8 +162,24 @@
 .cs-result:hover { background: var(--ice-2); }
 .cs-result strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cs-result p { color: var(--ink-3); }
-.cs-impact__item > span { background: rgba(18, 183, 106, .12); color: #12b76a; }
+.cs-impact__item > span { background: rgba(18, 183, 106, .12); color: var(--green); }
 .cs-impact__item p { color: var(--ink-3); }
 
 /* Solid code card so it doesn't look washed out on the light hero */
-.art-code { background: #0b1430; border-color: #0b1430; }
+.art-code { background: var(--navy-900); border-color: var(--navy-900); }
+
+/* Chips that used to be solid navy become soft blue outlines on the light page */
+.cs-platforms b { background: #fff; color: var(--blue-700); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.cs-platforms b:hover { background: var(--blue-500); color: #fff; border-color: var(--blue-500); }
+
+@media (max-width: 980px) {
+  .hs__scrim {
+    background:
+      linear-gradient(180deg, rgba(246,250,255,.28) 0%, rgba(246,250,255,.08) 42%, rgba(246,250,255,.6) 100%);
+  }
+  .hs__copy {
+    max-width: none;
+    padding: 26px 24px;
+    border-radius: 22px;
+  }
+}
