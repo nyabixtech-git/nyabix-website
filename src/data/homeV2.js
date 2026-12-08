@@ -55,6 +55,8 @@ export const slides = [
     primary: 'Explore AI',
     art: 'ai',
     photo: '/nyabix-website/ai-hero-2.png',
+    bg: '/nyabix-website/ai-hero.png',
+    bgPos: 'center 42%',
     hue: 225,
   },
   {
@@ -64,6 +66,8 @@ export const slides = [
     primary: 'Explore More',
     art: 'mobile',
     photo: '/nyabix-website/hand-phone-app.png',
+    bg: '/nyabix-website/hand-phone-app.png',
+    bgPos: 'center 32%',
     hue: 195,
   },
   {
@@ -74,6 +78,8 @@ export const slides = [
     art: 'web',
     photo: '/nyabix-website/web-hero.webp',
     photoClass: 'hs__photo--wide',
+    bg: '/nyabix-website/web-hero.webp',
+    bgPos: 'center 45%',
     hue: 232,
   },
   {
@@ -82,6 +88,8 @@ export const slides = [
     body: 'Product strategy, design and engineering under one roof — from MVP to scale.',
     primary: 'Request a Quote',
     art: 'code',
+    bg: '/nyabix-website/web-hero.webp',
+    bgPos: 'center 55%',
     hue: 210,
   },
   {
@@ -90,8 +98,19 @@ export const slides = [
     body: 'Vetted engineers and designers who join your workflow and ship from week one.',
     primary: 'Hire Developers',
     art: 'team',
+    bg: '/nyabix-website/ai-hero-2.png',
+    bgPos: 'center 40%',
     hue: 205,
   },
+];
+
+/* Backgrounds rotate on their own timer, independent of the text slides.
+   Photos live in src/assets, optimized into public/hero-bg for fast loading. */
+export const heroBackgrounds = [
+  { src: '/nyabix-website/hero-bg/aerps.jpg', pos: 'center 45%' },
+  { src: '/nyabix-website/hero-bg/annie.jpg', pos: 'center 35%' },
+  { src: '/nyabix-website/hero-bg/jakub.jpg', pos: 'center 45%' },
+  { src: '/nyabix-website/hero-bg/zach.jpg', pos: 'center 50%' },
 ];
 
 export const servicesV2 = [

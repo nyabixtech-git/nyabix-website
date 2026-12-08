@@ -3,9 +3,9 @@
   position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120;
   background: var(--grad); transform-origin: left; transform: scaleX(0);
 }
-.cs-h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; }
+.cs-h2 { font-size: var(--fs-h2); font-weight: 800; }
 .cs-lead { margin-top: 18px; font-size: 17px; color: var(--ink-2); }
-.cs-hl { background: linear-gradient(90deg, #5fb4ff, #0789ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cs-hl { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Hero ---------- */
 .cs-hero {
@@ -38,7 +38,7 @@
   background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
   font-size: 13.5px; font-weight: 600; color: var(--blue-300);
 }
-.cs-hero h1 { margin-top: 20px; font-size: clamp(38px, 5.4vw, 70px); font-weight: 800; line-height: 1.05; }
+.cs-hero h1 { margin-top: 20px; font-size: var(--fs-h1); font-weight: 800; line-height: 1.05; }
 .cs-hero__summary { margin-top: 20px; font-size: 18.5px; color: rgba(255,255,255,.75); max-width: 560px; }
 .cs-hero__ctas { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
 
@@ -56,7 +56,7 @@
 .cs-hero__chip span { font-size: 13px; color: var(--ink-3); font-weight: 600; }
 
 .cs-meta {
-  position: relative; margin: 60px 0 0; display: grid; grid-template-columns: repeat(4, 1fr);
+  position: relative; margin: 46px 0 0; display: grid; grid-template-columns: repeat(4, 1fr);
   border-radius: 22px; overflow: hidden;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
   backdrop-filter: blur(12px);
@@ -109,7 +109,7 @@
 
 /* ---------- Challenges ---------- */
 .cs-challenges { overflow: clip; }
-.cs-challenges__glow, .cs-results__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 0% 0%, rgba(7,137,255,.22), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(2,46,154,.45), transparent 70%); }
+.cs-challenges__glow, .cs-results__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 0% 0%, rgba(47,107,255,.22), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(12,42,107,.45), transparent 70%); }
 .cs-split { position: relative; display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
 .cs-split__intro { position: sticky; top: 130px; }
 .cs-split__intro p { margin-top: 18px; font-size: 17px; color: rgba(255,255,255,.7); }
@@ -130,12 +130,12 @@
 .cs-challenge__num { position: absolute; top: 18px; right: 24px; font-size: 40px; font-weight: 800; line-height: 1; color: rgba(255,255,255,.06); }
 
 /* ---------- Mid banner ---------- */
-.cs-banner-wrap { padding: 90px 0 0; }
+.cs-banner-wrap { padding: 72px 0 0; }
 .cs-banner {
   position: relative; overflow: hidden;
   display: flex; align-items: center; justify-content: space-between; gap: 30px;
   padding: 50px 56px; border-radius: 30px; color: #fff;
-  background: var(--grad-diag); box-shadow: 0 40px 80px -30px rgba(2,46,154,.6);
+  background: var(--grad-diag); box-shadow: 0 40px 80px -30px rgba(12,42,107,.6);
 }
 .cs-banner::before { content: ''; position: absolute; width: 380px; height: 380px; right: 10%; top: -220px; border-radius: 50%; border: 50px solid rgba(255,255,255,.07); animation: float 14s ease-in-out infinite; }
 .cs-banner > * { position: relative; }
@@ -177,7 +177,7 @@
 .cs-result p { margin-top: 12px; color: rgba(255,255,255,.65); }
 .cs-impact { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .cs-impact__item { display: flex; gap: 14px; }
-.cs-impact__item > span { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(61,255,154,.15); color: #3dff9a; }
+.cs-impact__item > span { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(61,255,154,.15); color: var(--green-bright); }
 .cs-impact__item h4 { font-size: 17px; font-weight: 700; }
 .cs-impact__item p { margin-top: 4px; font-size: 14.5px; color: rgba(255,255,255,.62); }
 
@@ -208,7 +208,7 @@
   padding: 60px 50px; border-radius: 32px; background: var(--bg-soft); border: 1px solid var(--line);
 }
 .cs-quote__mark { position: absolute; top: -10px; left: 40px; font-family: Georgia, serif; font-size: 160px; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .3; }
-.cs-quote__stars { display: flex; justify-content: center; gap: 4px; color: #ffb400; }
+.cs-quote__stars { display: flex; justify-content: center; gap: 4px; color: var(--amber); }
 .cs-quote blockquote { margin: 20px 0 0; font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; line-height: 1.5; color: var(--ink); }
 .cs-quote__by { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; text-align: left; }
 .cs-quote__by .avatar { width: 54px; height: 54px; font-size: 16px; }

@@ -1,5 +1,5 @@
 .contact__layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 60px; align-items: center; }
-.contact__info h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; }
+.contact__info h2 { font-size: var(--fs-h2); font-weight: 800; }
 .contact__info > p { margin-top: 16px; font-size: 17px; color: var(--ink-3); }
 .contact__info ul { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 16px; }
 .contact__info li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
@@ -16,7 +16,7 @@
   font: inherit; font-size: 15.5px; color: var(--ink); resize: vertical;
   transition: border-color .3s, background .3s, box-shadow .3s;
 }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--blue-500); background: #fff; box-shadow: 0 0 0 4px rgba(7,137,255,.12); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--blue-500); background: #fff; box-shadow: 0 0 0 4px rgba(47,107,255,.12); }
 .field span {
   position: absolute; left: 19px; top: 17px; pointer-events: none;
   color: var(--ink-3); font-size: 15.5px; transform-origin: left;

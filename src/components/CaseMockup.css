@@ -1,6 +1,6 @@
 /* Tinted by --hue set on a parent */
 .mock { position: relative; width: 100%; }
-.mk-line { display: block; height: 8px; border-radius: 4px; background: #e6ecf7; }
+.mk-line { display: block; height: 8px; border-radius: 4px; background: var(--line); }
 .mk-line.w40 { width: 40%; } .mk-line.w50 { width: 50%; } .mk-line.w60 { width: 60%; }
 .mk-line.w70 { width: 70%; } .mk-line.w80 { width: 80%; }
 
@@ -9,11 +9,11 @@
   border-radius: 18px; overflow: hidden; background: #fff;
   box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255,255,255,.1);
 }
-.mock-win__bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: #f3f6fc; border-bottom: 1px solid #e6ecf7; }
-.mock-win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
-.mock-win__bar i:nth-child(2) { background: #febc2e; }
-.mock-win__bar i:nth-child(3) { background: #28c840; }
-.mock-win__bar span { margin-left: 10px; padding: 3px 12px; border-radius: 6px; background: #fff; font-size: 11px; color: #8a94ad; font-family: ui-monospace, monospace; }
+.mock-win__bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+.mock-win__bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.mock-win__bar i:nth-child(2) { background: var(--amber); }
+.mock-win__bar i:nth-child(3) { background: var(--green); }
+.mock-win__bar span { margin-left: 10px; padding: 3px 12px; border-radius: 6px; background: #fff; font-size: 11px; color: var(--ink-3); font-family: ui-monospace, monospace; }
 .mock-win__body { display: grid; grid-template-columns: 64px 1fr; min-height: 300px; }
 .mk-side { background: hsl(var(--hue, 215) 70% 18%); padding: 16px 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .mk-logo { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, hsl(var(--hue, 215) 95% 60%), hsl(var(--hue, 215) 90% 40%)); margin-bottom: 8px; }
@@ -21,9 +21,9 @@
 .mk-side span.is-on { background: hsl(var(--hue, 215) 95% 65%); }
 .mk-main { padding: 18px; display: grid; gap: 14px; align-content: start; }
 .mk-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.mk-kpis div { padding: 12px; border-radius: 12px; background: #f5f8fd; display: grid; gap: 8px; }
+.mk-kpis div { padding: 12px; border-radius: 12px; background: var(--bg-soft); display: grid; gap: 8px; }
 .mk-kpis strong { display: block; height: 14px; width: 70%; border-radius: 4px; background: linear-gradient(90deg, hsl(var(--hue, 215) 95% 55%), hsl(var(--hue, 215) 90% 35%)); }
-.mk-chart { display: flex; align-items: flex-end; gap: 8px; height: 110px; padding: 12px; border-radius: 12px; background: #f5f8fd; }
+.mk-chart { display: flex; align-items: flex-end; gap: 8px; height: 110px; padding: 12px; border-radius: 12px; background: var(--bg-soft); }
 .mk-chart span {
   flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px;
   background: linear-gradient(180deg, hsl(var(--hue, 215) 95% 62%), hsl(var(--hue, 215) 90% 38%));
@@ -33,22 +33,22 @@
 @keyframes mk-grow { from { transform: scaleY(0); } }
 @keyframes mk-breathe { 50% { transform: scaleY(.85); } }
 .mk-table { display: grid; gap: 8px; }
-.mk-table div { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid #eef2f9; }
+.mk-table div { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); }
 .mk-table i { width: 18px; height: 18px; border-radius: 50%; background: hsl(var(--hue, 215) 90% 88%); }
 .mk-table .mk-line { flex: 1; }
-.mk-table em { width: 46px; height: 16px; border-radius: 8px; background: #d9f7e6; }
+.mk-table em { width: 46px; height: 16px; border-radius: 8px; background: var(--green-soft); }
 
 /* ---------- Mobile ---------- */
 .mock--mobile { display: flex; justify-content: center; align-items: center; min-height: 440px; }
 .mock-phone {
   position: relative; width: 200px; height: 410px; padding: 10px; border-radius: 36px;
-  background: #0b1430; box-shadow: 0 50px 90px -30px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.08);
+  background: var(--navy-900); box-shadow: 0 50px 90px -30px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.08);
 }
 .mock-phone--back { position: absolute; transform: translateX(-90px) rotate(-8deg) scale(.88); opacity: .75; }
 .mock-phone--front { transform: translateX(50px) rotate(4deg); animation: phone-bob 6s ease-in-out infinite; }
 @keyframes phone-bob { 50% { translate: 0 -14px; } }
-.mock-phone__notch { position: absolute; top: 16px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 10px; background: #0b1430; z-index: 2; }
-.mock-phone__screen { height: 100%; border-radius: 28px; background: #f5f8fd; padding: 40px 14px 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; position: relative; }
+.mock-phone__notch { position: absolute; top: 16px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 10px; background: var(--navy-900); z-index: 2; }
+.mock-phone__screen { height: 100%; border-radius: 28px; background: var(--bg-soft); padding: 40px 14px 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; position: relative; }
 .mk-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mk-tiles b { height: 64px; border-radius: 12px; background: hsl(var(--hue, 215) 90% 90%); }
 .mk-tiles b:first-child { background: linear-gradient(135deg, hsl(var(--hue, 215) 95% 60%), hsl(var(--hue, 215) 90% 40%)); }
@@ -65,7 +65,7 @@
 @keyframes mk-slide { from { opacity: 0; transform: translateX(20px); } }
 .mk-row i { width: 22px; height: 22px; border-radius: 7px; background: hsl(var(--hue, 215) 90% 88%); flex-shrink: 0; }
 .mk-tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: 10px; border-radius: 16px; background: #fff; }
-.mk-tabbar i { width: 18px; height: 18px; border-radius: 6px; background: #e6ecf7; }
+.mk-tabbar i { width: 18px; height: 18px; border-radius: 6px; background: var(--line); }
 .mk-tabbar i:first-child { background: hsl(var(--hue, 215) 90% 55%); }
 
 @media (max-width: 600px) {

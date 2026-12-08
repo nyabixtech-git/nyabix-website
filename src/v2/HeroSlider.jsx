@@ -1,83 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { slides } from '../data/homeV2';
+import { slides, heroBackgrounds } from '../data/homeV2';
 import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
+import HeroFlow from './HeroFlow';
 import './HeroSlider.css';
 
 const DURATION = 6500;
-
-/* Original CSS illustrations, one per slide type */
-function Art({ type }) {
-  if (type === 'ai') {
-    return (
-      <div className="art art--ai">
-        <div className="art-ai__core"><Icon name="ai" size={56} stroke={1.5} /></div>
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <span key={i} className="art-ai__node" style={{ '--i': i }} />)}
-        <div className="art-ai__ring" /><div className="art-ai__ring art-ai__ring--2" />
-        <div className="art-chip art-chip--a"><b>98.2%</b> model accuracy</div>
-      </div>
-    );
-  }
-  if (type === 'mobile') {
-    return (
-      <div className="art art--mobile">
-        <div className="art-phone">
-          <div className="art-phone__screen">
-            <div className="art-phone__hero" />
-            {[0, 1, 2].map((i) => <div key={i} className="art-phone__row" style={{ '--i': i }}><i /><span /></div>)}
-          </div>
-        </div>
-        <div className="art-chip art-chip--a"><Icon name="star" size={14} fill="currentColor" stroke={0} /><b>4.8</b> app rating</div>
-        <div className="art-chip art-chip--b"><b>120k</b> downloads</div>
-      </div>
-    );
-  }
-  if (type === 'web') {
-    return (
-      <div className="art art--web">
-        <div className="art-win">
-          <div className="art-win__bar"><i /><i /><i /></div>
-          <div className="art-win__body">
-            <div className="art-win__kpis"><b /><b /><b /></div>
-            <svg viewBox="0 0 300 100" className="art-win__line" preserveAspectRatio="none">
-              <path d="M0 80 C40 70 60 40 100 50 S160 20 200 30 S260 10 300 5" />
-            </svg>
-          </div>
-        </div>
-        <div className="art-chip art-chip--a"><b>0.8s</b> load time</div>
-      </div>
-    );
-  }
-  if (type === 'team') {
-    return (
-      <div className="art art--team">
-        {['FE', 'BE', 'QA', 'UX', 'AI', 'PM'].map((r, i) => (
-          <span key={r} className="art-team__avatar" style={{ '--i': i }}>{r}</span>
-        ))}
-        <div className="art-team__center"><Icon name="users" size={46} stroke={1.6} /></div>
-        <div className="art-chip art-chip--a"><b>48 hrs</b> to onboard</div>
-      </div>
-    );
-  }
-  return (
-    <div className="art art--code">
-      <div className="art-code">
-        <p><em>const</em> idea = <s>'your product'</s>;</p>
-        <p><em>await</em> nyabix.<u>design</u>(idea);</p>
-        <p><em>await</em> nyabix.<u>build</u>(idea);</p>
-        <p className="ok">✓ launched</p>
-      </div>
-      <div className="art-chip art-chip--a"><b>120+</b> projects shipped</div>
-      <div className="art-chip art-chip--b"><Icon name="check" size={14} stroke={3} /> On time</div>
-    </div>
-  );
-}
+const BG_DURATION = 5000;
 
 export default function HeroSlider() {
   const [index, setIndex] = useState(0);
+  const [bgIndex, setBgIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef(null);
   const total = slides.length;
+  const bgTotal = heroBackgrounds.length;
   const go = (i) => setIndex((i + total) % total);
 
   useEffect(() => {
@@ -85,6 +22,12 @@ export default function HeroSlider() {
     const t = setTimeout(() => go(index + 1), DURATION);
     return () => clearTimeout(t);
   }, [index, paused]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Background photos rotate on their own, continuously (not tied to slides or hover)
+  useEffect(() => {
+    const t = setInterval(() => setBgIndex((i) => (i + 1) % bgTotal), BG_DURATION);
+    return () => clearInterval(t);
+  }, [bgTotal]);
 
   return (
     <section
@@ -102,7 +45,18 @@ export default function HeroSlider() {
       }}
     >
       <div className="hs__bg" aria-hidden="true">
+        {heroBackgrounds.map((b, i) => (
+          <div
+            key={b.src}
+            className={`hs__photo ${i === bgIndex ? 'is-active' : ''}`}
+            style={{
+              backgroundImage: `url("${b.src}")`,
+              backgroundPosition: b.pos || 'center',
+            }}
+          />
+        ))}
         <div className="hs__glow" />
+        <div className="hs__scrim" />
         <div className="hs__mesh" />
       </div>
 
@@ -118,18 +72,12 @@ export default function HeroSlider() {
                 <SectionLink href="#work" className="btn btn--ghost" tabIndex={i === index ? 0 : -1}>See Our Work</SectionLink>
               </div>
             </div>
-            {console.log(s.photo)}
-            <div className="hs__art">
-              {s.photo ? (
-                <div className="hs__handphone">
-                  <img src={s.photo} alt="Mobile app shown on a phone held in hand" loading={i === 0 ? 'eager' : 'lazy'} />
-                </div>
-              ) : (
-                <Art type={s.art} />
-              )}
-            </div>
           </div>
         ))}
+
+        <div className="hs__flow">
+          <HeroFlow />
+        </div>
       </div>
 
       <div className="container hs__controls">

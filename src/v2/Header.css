@@ -8,7 +8,7 @@
   padding: 2px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em;
   background: var(--grad); animation: badge-glow 2.4s ease-in-out infinite;
 }
-@keyframes badge-glow { 50% { box-shadow: 0 0 14px rgba(7,137,255,.8); } }
+@keyframes badge-glow { 50% { box-shadow: 0 0 14px rgba(47,107,255,.75); } }
 .hd-strip p { color: rgba(255,255,255,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hd-strip p b { color: #fff; }
 .hd-strip__link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--blue-300); white-space: nowrap; }
@@ -64,7 +64,7 @@
 .hd__phone { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; color: var(--ink); white-space: nowrap; }
 .hd__phone svg { color: var(--blue-600); }
 .hd__cta {
-  position: relative; overflow: hidden; padding: 12px 22px; border: 0; border-radius: 12px;
+  position: relative; overflow: hidden; padding: 12px 22px; border: 0; border-radius: var(--radius-pill);
   background: var(--navy-900); color: #fff; font-weight: 700; font-size: 14.5px; white-space: nowrap;
   isolation: isolate; transition: transform .3s var(--ease);
 }
