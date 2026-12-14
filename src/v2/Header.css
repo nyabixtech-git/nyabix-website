@@ -63,6 +63,7 @@
 .hd__right { display: flex; align-items: center; gap: 18px; }
 .hd__phone { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; color: var(--ink); white-space: nowrap; }
 .hd__phone svg { color: var(--blue-600); }
+.hd-mobile .hd__phone { display: flex; }
 .hd__cta {
   position: relative; overflow: hidden; padding: 12px 22px; border: 0; border-radius: var(--radius-pill);
   background: var(--navy-900); color: #fff; font-weight: 700; font-size: 14.5px; white-space: nowrap;

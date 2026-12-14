@@ -24,8 +24,7 @@ export function AboutStrip() {
         </Reveal>
         <Reveal variant="right">
           <p className="v2-about__text">
-            NYABIX is a custom software development company. We design and build web platforms, mobile apps and AI
-            solutions for startups and growing businesses — with clear communication and delivery you can see.
+            NYABIX is a technology company delivering intelligent software solutions for modern businesses. From AI agents and business process automation to SAP integration, enterprise platforms, web applications and mobile apps, we combine innovation, technology and engineering to solve complex business challenges and help businesses grow.
           </p>
           <div className="v2-about__nums">
             <div><strong>120+</strong><span>Projects delivered</span></div>
@@ -407,7 +406,7 @@ export function ContactBand() {
           <p>Share your idea and get a free consultation, estimate and timeline from our team.</p>
           <ul>
             <li><span><Icon name="pin" size={18} /></span><div><small>Headquarters</small>{company.address}</div></li>
-            <li><span><Icon name="phone" size={18} /></span><div><small>Call us</small><a href={company.phoneHref}>{company.phone}</a></div></li>
+            <li><span><Icon name="phone" size={18} /></span><div><small>Call us</small><a href={company.phoneHref}>{company.phoneHref}</a></div></li>
             <li><span><Icon name="mail" size={18} /></span><div><small>Email</small><a href={`mailto:${company.email}`}>{company.email}</a></div></li>
           </ul>
         </Reveal>

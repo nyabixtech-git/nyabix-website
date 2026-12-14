@@ -29,7 +29,7 @@ export default function FooterV2() {
 
         <div className="ft__top">
           <div className="ft__brand">
-            <Link to="/" className="ft__logo" onClick={() => pathname === '/' && toTop()}><img src={logo} alt="NYABIX" /></Link>
+            {/* <Link to="/" className="ft__logo" onClick={() => pathname === '/' && toTop()}><img src={logo} alt="NYABIX" /></Link> */}
             <p>Custom software, AI and dedicated engineering teams for ambitious businesses.</p>
             <ul className="ft__contact">
               <li><Icon name="pin" size={16} />{company.address}</li>

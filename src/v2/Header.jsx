@@ -7,6 +7,7 @@ import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
 import ProposalPanel from './ProposalPanel';
 import './Header.css';
+import PhoneSwap from '../components/PhoneSwap';
 
 function NavItem({ item, onNavigate }) {
   if (item.href === '/') return <Link to="/" onClick={onNavigate}>{item.label}</Link>;
@@ -90,7 +91,7 @@ export default function Header() {
           </nav>
 
           <div className="hd__right">
-            <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> {company.phone}</a>
+            <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> <PhoneSwap /></a>
             <button className="hd__cta" onClick={() => setPanelOpen(true)}>Estimate Project</button>
             <button className={`hd__burger ${menuOpen ? 'is-open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
               <span /><span />
@@ -120,7 +121,7 @@ export default function Header() {
           ))}
         </ul>
         <div className="hd-mobile__foot">
-          <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> {company.phone}</a>
+          <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> <PhoneSwap /></a>
           <button className="hd__cta" onClick={() => { closeMenu(); setPanelOpen(true); }}>Estimate Project</button>
         </div>
       </div>

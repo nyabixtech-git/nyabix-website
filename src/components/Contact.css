@@ -3,7 +3,7 @@
 .contact__info > p { margin-top: 16px; font-size: 17px; color: var(--ink-3); }
 .contact__info ul { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 16px; }
 .contact__info li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
-.contact__info li span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--blue-600); border: 1px solid var(--line); }
+.contact__info li > span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--blue-600); border: 1px solid var(--line); }
 .contact__info li a:hover { color: var(--blue-600); }
 
 .contact__card { padding: 40px; border-radius: 30px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
