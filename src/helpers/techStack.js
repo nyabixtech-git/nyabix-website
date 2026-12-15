@@ -20,10 +20,10 @@ export const technologies = [
     { name: 'React Native', category: 'Mobile', logo: icon('react') },
 
     // Backend
-    { name: 'Node.js', category: 'Backend', logo: icon('nodedotjs') },
     { name: 'Python', category: 'Backend', logo: icon('python') },
+    { name: 'Node.js', category: 'Backend', logo: icon('nodedotjs') },
     { name: 'Django', category: 'Backend', logo: icon('django') },
-    { name: 'FastAPI', category: 'Backend', logo: icon('fastapi') },
+    { name: 'Php', category: 'Backend', logo: icon('php') },
     { name: 'Go', category: 'Backend', logo: icon('go') },
     { name: 'Laravel', category: 'Backend', logo: icon('laravel') },
 
@@ -37,19 +37,34 @@ export const technologies = [
 
     // AI & ML
     { name: 'OpenAI', category: 'AI & ML', logo: 'https://svgl.app/library/openai.svg' },
+    { name: 'Anthropic', category: 'AI & ML', logo: icon('claude') },
+    { name: 'Google Gemini', category: 'AI & ML', logo: icon('googlegemini') },
+    // { name: 'Llama', category: 'AI & ML', logo: icon('meta') },
     { name: 'LangChain', category: 'AI & ML', logo: icon('langchain') },
-    { name: 'PyTorch', category: 'AI & ML', logo: icon('pytorch') },
+    // { name: 'PyTorch', category: 'AI & ML', logo: icon('pytorch') },
     { name: 'TensorFlow', category: 'AI & ML', logo: icon('tensorflow') },
-    { name: 'Hugging Face', category: 'AI & ML', logo: icon('huggingface') },
-    { name: 'Pandas', category: 'AI & ML', logo: icon('pandas') },
+    { name: 'n8n', category: 'AI & ML', logo: icon('n8n') },
+
+    // SAP
+{ name: 'SAP S/4HANA', category: 'SAP', logo: icon('sap') },
+{ name: 'SAP BTP', category: 'SAP', logo: icon('sap') },
+// { name: 'SAP Fiori', category: 'SAP', logo: icon('sap') },
+{ name: 'ABAP', category: 'SAP', logo: icon('sap') },
+{ name: 'SAP HANA', category: 'SAP', logo: icon('sap') },
+{ name: 'SAPUI5', category: 'SAP', logo: icon('sap') },
+// { name: 'SAP CAP', category: 'SAP', logo: icon('sap') },
+{ name: 'SAP Integration Suite', category: 'SAP', logo: icon('sap') },
+// { name: 'SAP Analytics Cloud', category: 'SAP', logo: icon('sap') },
+// { name: 'SAP Build', category: 'SAP', logo: icon('sap') },
 ];
 
 export const techCategories = [
-    'Frontend',
-    'Mobile',
-    'Backend',
-    'Cloud & Data',
     'AI & ML',
+    'Cloud & Data',
+    'Frontend',
+    'Backend',
+    'Mobile',
+    'SAP',
 ];
 
 export const getTechByCategory = (category) =>
