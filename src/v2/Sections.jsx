@@ -285,11 +285,11 @@ export function Reviews() {
       logo: "/nyabix-website/pso-logo.png",
       style: { width: "150px", height: "65px" },
     },
-    {
-      name: "Saudi Cargo",
-      logo: "/nyabix-website/saudi-cargo-logo.svg.webp",
-      style: { width: "170px", height: "75px" },
-    },
+    // {
+    //   name: "Saudi Cargo",
+    //   logo: "/nyabix-website/saudi-cargo-logo.svg.webp",
+    //   style: { width: "170px", height: "75px" },
+    // },
     {
       name: "Indus Motors (IMC)",
       logo: "/nyabix-website/indus-motors-logo.jfif",
