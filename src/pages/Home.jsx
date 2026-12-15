@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import HeroSlider from '../v2/HeroSlider';
 import {
-  AboutStrip, ServicesGrid, AiBand, Industries, Work, Clients, SolutionsTech, Reviews, ContactBand,
+  AboutStrip, ServicesGrid, Industries, Work, SolutionsTech, Reviews, ContactBand,
 } from '../v2/Sections';
 
 export default function Home() {
