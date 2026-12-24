@@ -1,0 +1,21 @@
+.phone-num { white-space: nowrap; }
+
+/* Both endings share one grid cell, so the width never jumps. */
+.phone-swap { display: inline-grid; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
+.phone-swap > span { grid-area: 1 / 1; animation: phone-swap 6s ease-in-out infinite; }
+.phone-swap > span:last-child { animation-delay: -3s; }
+
+/* Each ending is visible for half of the cycle. */
+@keyframes phone-swap {
+  0% { opacity: 0; transform: translateY(100%); }
+  8%, 50% { opacity: 1; transform: none; }
+  58%, 100% { opacity: 0; transform: translateY(-100%); }
+}
+
+/* Hold still while someone is reading or about to click. */
+a:hover .phone-swap > span, a:focus-visible .phone-swap > span { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-swap > span { animation: none; }
+  .phone-swap > span:last-child { grid-area: 2 / 1; }
+}

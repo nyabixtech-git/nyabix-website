@@ -6,8 +6,9 @@
 
 export const company = {
   name: 'NYABIX Solutions',
-  phone: '+92 300 1(NYABIX)',
-  phoneHref: 'tel:+923001692249',
+  phone: '+92 300 1NYABIX',
+  phoneDigits: '+92 300 1692249',
+  phoneHref: 'tel:+92300 1692249',
   email: 'nyabix.tech@gmail.com',
   address: '1st Floor, 463-B, Block B, Adamjee Nagar Society, Karachi, Pakistan',
   bookingUrl: '#contact',
@@ -45,14 +46,14 @@ export const navLinks = [
 ];
 
 export const hero = {
-  eyebrow: 'Custom Software & AI Development',
-  titleStart: 'Turn Your Digital Ideas Into',
-  rotatingWords: ['Products', 'Platforms', 'Apps', 'Results'],
-  titleEnd: 'with NYABIX',
-  subtitle: 'Your team just got bigger.',
-  body: 'NYABIX is a custom software development company building secure products, AI solutions and dedicated engineering teams for growing businesses.',
-  primaryCta: 'Hire Dedicated Developers',
-  secondaryCta: 'See Our Work',
+  eyebrow: 'Enterprise Software & AI',
+  titleStart: 'We build',
+  rotatingWords: ['Products', 'Platforms', 'Capabilities', 'Outcomes'],
+  titleEnd: 'for regulated businesses',
+  subtitle: 'Secure, predictable engineering for mission-critical systems.',
+  body: 'NYABIX delivers compliant, production-grade software and AI that reduces risk and accelerates time-to-value for enterprise teams.',
+  primaryCta: 'Schedule a Technical Call',
+  secondaryCta: 'Explore Case Studies',
 };
 
 /* Placeholder client names — replace with your real client logos */
@@ -92,9 +93,9 @@ export const media = ['TechDaily', 'StartupWire', 'DevWeekly', 'Business Today',
 export const services = [
   {
     tab: 'AI & ML',
-    title: 'Artificial Intelligence',
-    body: 'Build intelligent software with machine learning, analytics, automation and production-grade MLOps. We work across modern model providers, Python data stacks and cloud-native pipelines.',
-    tags: ['LLM apps', 'Computer vision', 'Predictive analytics', 'MLOps'],
+    title: 'Enterprise AI',
+    body: 'Production-ready AI: LLM assistants, document intelligence, predictive models and MLOps for secure, compliant deployments.',
+    tags: ['LLM applications', 'Document AI', 'Predictive analytics', 'MLOps'],
     icon: 'ai',
   },
   {
@@ -142,8 +143,8 @@ export const services = [
 ];
 
 export const engagement = {
-  title: 'Engagement Models & Specialized Expertise',
-  intro: 'Flexible ways to work with us — whether you need a full product built, extra hands on your team, or a long-term development partner.',
+  title: 'Engagement Models & Expertise',
+  intro: 'Flexible engagement options — from full product delivery to dedicated engineering teams and long-term partnerships.',
   cards: [
     {
       title: 'Industry-Focused Product Development',
@@ -169,14 +170,14 @@ export const engagement = {
 
 export const whyUs = {
   title: 'Why NYABIX',
-  intro: 'A team built for speed, accountability and long-term success.',
+  intro: 'Engineered for reliability, clarity and measurable results.',
   items: [
-    { title: 'Experience Across Industries', body: 'From healthcare to fintech to education, we bring domain knowledge that shortens ramp-up and reduces risk.', icon: 'shield' },
-    { title: 'Clear Strategy, Global Engineering', body: 'Product thinking and direct communication from our leads, backed by an engineering team that scales with you.', icon: 'globe' },
-    { title: 'Specialized, High-Caliber Talent', body: 'Engineers fluent in modern frameworks, cloud-native architecture, automation and security who keep velocity consistent.', icon: 'star' },
-    { title: 'Transparent, Agile Delivery', body: 'Sprint planning, code reviews, velocity tracking and live dashboards — you always know where things stand.', icon: 'chart' },
+    { title: 'Industry Expertise', body: 'Healthcare, fintech and other regulated domains — we reduce ramp time with domain-aware engineering.', icon: 'shield' },
+    { title: 'Product-Led Engineering', body: 'Clear strategy from product leads and disciplined delivery from engineers focused on outcomes.', icon: 'globe' },
+    { title: 'Top-Tier Talent', body: 'Vetted engineers proficient in modern frameworks, security and cloud architecture.', icon: 'star' },
+    { title: 'Transparent Delivery', body: 'Agile processes, reporting and frequent demos so you always know progress and risk.', icon: 'chart' },
   ],
-  cta: 'Get a Custom Development Plan',
+  cta: 'Request a Technical Assessment',
 };
 
 export const processSteps = [
@@ -205,9 +206,9 @@ export const testimonials = Array.from({ length: 8 }, (_, i) => ({
 }));
 
 export const ctaBand = {
-  title: "Ready to Build What's Next?",
-  body: 'Whether you want to hire dedicated developers, partner on a new product, or fully outsource development, NYABIX is ready to help you build what comes next.',
-  cta: 'Find Your Software Solution',
+  title: "Ready to build enterprise-grade software?",
+  body: 'Whether you need a dedicated team, a secure AI deployment, or end-to-end product delivery, NYABIX delivers with predictable governance and clear milestones.',
+  cta: 'Schedule a Consultation',
 };
 
 export const faqs = [

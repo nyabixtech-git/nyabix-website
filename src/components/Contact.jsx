@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { company } from '../data/content';
 import Reveal from './Reveal';
 import Icon from './Icon';
+import PhoneSwap from './PhoneSwap';
 import './Contact.css';
 
 const budgets = ['< $10k', '$10k – $50k', '$50k – $100k', '$100k+'];
@@ -24,7 +25,7 @@ export default function Contact() {
           <h2>Let's build something <span className="grad-text">great</span> together</h2>
           <p>Tell us about your project and we'll get back to you within one business day.</p>
           <ul>
-            <li><span><Icon name="phone" size={18} /></span><a href={company.phoneHref}>{company.phone}</a></li>
+            <li><span><Icon name="phone" size={18} /></span><a href={company.phoneHref}><PhoneSwap /></a></li>
             <li><span><Icon name="mail" size={18} /></span><a href={`mailto:${company.email}`}>{company.email}</a></li>
             <li><span><Icon name="pin" size={18} /></span>{company.address}</li>
           </ul>
