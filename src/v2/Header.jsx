@@ -94,7 +94,13 @@ export default function Header() {
           <div className="hd__right">
             <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> <PhoneSwap /></a>
             <button className="hd__cta" onClick={() => setPanelOpen(true)}>Book a Strategy Call</button>
-            <button className={`hd__burger ${menuOpen ? 'is-open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
+            <button
+              className={`hd__burger ${menuOpen ? 'is-open' : ''}`}
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
               <span /><span />
             </button>
           </div>
@@ -102,7 +108,7 @@ export default function Header() {
       </header>
 
       {/* Mobile full-screen menu */}
-      <div className={`hd-mobile ${menuOpen ? 'is-open' : ''}`}>
+      <div id="mobile-menu" className={`hd-mobile ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <ul>
           {navV2.map((item, i) => (
             <li key={item.label} style={{ '--i': i }}>

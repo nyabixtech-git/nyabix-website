@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import logo from '../assets/nyabix-logo.png';
 import { footerV2, locations } from '../data/homeV2';
 import { company } from '../data/content';
 import Icon from '../components/Icon';
@@ -10,7 +8,6 @@ import './FooterV2.css';
 
 export default function FooterV2() {
   const [showTop, setShowTop] = useState(false);
-  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 800);
@@ -78,13 +75,7 @@ export default function FooterV2() {
         <div className="ft__bottom">
           <p>© {new Date().getFullYear()} NYABIX. All rights reserved.</p>
           <div className="ft__legal">
-            <a href="#">Privacy Policy</a>{/* TODO: link your policy page */}
-            <a href="#">Terms of Service</a>
-          </div>
-          <div className="ft__social">
-            {['linkedin', 'x', 'facebook', 'instagram'].map((s) => (
-              <a href="#" key={s} aria-label={s}><Icon name={s} size={17} /></a>
-            ))}
+            <span>Privacy Policy &amp; Terms available upon request.</span>
           </div>
         </div>
       </div>

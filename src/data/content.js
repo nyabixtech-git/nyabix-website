@@ -8,7 +8,7 @@ export const company = {
   name: 'NYABIX Solutions',
   phone: '+92 300 1NYABIX',
   phoneDigits: '+92 300 1692249',
-  phoneHref: 'tel:+92300 1692249',
+  phoneHref: 'tel:+923001692249',
   email: 'nyabix.tech@gmail.com',
   address: '1st Floor, 463-B, Block B, Adamjee Nagar Society, Karachi, Pakistan',
   bookingUrl: '#contact',

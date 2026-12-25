@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { company } from '../data/content';
 import Reveal from './Reveal';
 import Icon from './Icon';
@@ -10,11 +11,46 @@ const budgets = ['< $10k', '$10k – $50k', '$50k – $100k', '$100k+'];
 export default function Contact() {
   const [budget, setBudget] = useState(budgets[1]);
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    // TODO: connect to your backend, Formspree, EmailJS, etc.
-    setSent(true);
+    setLoading(true);
+    setError('');
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceID || !templateID || !publicKey) {
+      setError('Our inquiry service is temporarily unavailable. Please email us directly.');
+      setLoading(false);
+      return;
+    }
+
+    const companyName = String(formData.get('company') || '').trim();
+    const templateParams = {
+      from_name: String(formData.get('name') || '').trim(),
+      from_email: String(formData.get('email') || '').trim(),
+      phone: String(formData.get('phone') || '').trim() || 'Not provided',
+      services: `Case Study Inquiry | Budget: ${budget}${companyName ? ` | Company: ${companyName}` : ''}`,
+      message: String(formData.get('message') || '').trim() || 'No project details provided',
+      to_email: company.email,
+    };
+
+    try {
+      await emailjs.send(serviceID, templateID, templateParams, publicKey);
+      setSent(true);
+      form.reset();
+      setBudget(budgets[1]);
+    } catch {
+      setError('Unable to send your request. Please try again or email us directly.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -58,7 +94,10 @@ export default function Contact() {
                 </div>
               </div>
               <label className="field"><textarea required placeholder=" " rows={4} name="message" /><span>Tell us about your project</span></label>
-              <button className="btn btn--primary contact__submit" type="submit">Send Message <Icon name="arrow" size={18} /></button>
+              {error && <p role="alert" style={{ color: '#b91c1c', fontSize: 14, marginBottom: 12 }}>{error}</p>}
+              <button className="btn btn--primary contact__submit" type="submit" disabled={loading}>
+                {loading ? 'Sending...' : 'Send Message'} {!loading && <Icon name="arrow" size={18} />}
+              </button>
             </form>
           )}
         </Reveal>
