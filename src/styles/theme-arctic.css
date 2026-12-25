@@ -1,59 +1,59 @@
 /* =====================================================================
-   NYABIX — Theme Layer (Cohesive Deep Cobalt + Enterprise Teal)
+   NYABIX — Theme Layer (White, #111827, #FF8A00, #0479F5)
    ===================================================================== */
 :root {
-  --ice: #f6f8fb;
-  --ice-2: #f1f5f9;
-  --bg-soft: #f6f8fb;
-  --line: #e2e8f0;
-  --soft-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
+  --ice: #f3f4f6;
+  --ice-2: #e5e7eb;
+  --bg-soft: #f3f4f6;
+  --line: #e5e7eb;
+  --soft-shadow: none;
 }
 
-.v2-hl, .cs-hl { color: var(--primary); background: none; -webkit-text-fill-color: currentColor; }
+.v2-hl, .cs-hl { color: inherit; background: none; -webkit-text-fill-color: currentColor; }
 
 /* ---------- Header ---------- */
-.hd { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.hd__cta { background: var(--primary); color: #fff; border-radius: var(--radius-full); }
-.hd__cta:hover { background: var(--secondary); }
-.hd__link svg { color: var(--primary); }
+.hd { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.hd__cta { background: var(--primary); color: #111827; border-radius: var(--radius-sm); }
+.hd__cta:hover { background: var(--primary-hover); color: #111827; }
+.hd__link svg { color: var(--secondary); }
 
 /* ---------- Services & Tech Stack ---------- */
-.v2-services { border-radius: var(--radius); background: transparent; border: 0; }
-.v2-sol { background: var(--hero-grad); color: #fff; }
-.v2-sol__glow { background: radial-gradient(45% 60% at 100% 0%, rgba(13, 148, 136, 0.22), transparent 70%); }
-.v2-sol__intro p { color: rgba(255, 255, 255, 0.8); }
-.v2-sol__tile { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; border-radius: var(--radius); }
-.v2-sol__tile svg { color: var(--tertiary); }
-.v2-sol__tile:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--tertiary); }
+.v2-services { border-radius: 0; background: transparent; border: 0; }
+.v2-sol { background: var(--hero); color: #fff; }
+.v2-sol__glow { display: none; }
+.v2-sol__intro p { color: rgba(255, 255, 255, 0.78); }
+.v2-sol__tile { background: transparent; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); color: #fff; border-radius: 0; }
+.v2-sol__tile svg { color: var(--primary); }
+.v2-sol__tile:hover { background: rgba(255, 255, 255, 0.04); border-top-color: var(--primary); }
 
 .v2-tech { background: #fff; color: var(--on-surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .v2-tech__tabs { background: var(--bg-soft); border-radius: var(--radius-full); }
 .v2-tech__tabs button { color: var(--ink-2); border-radius: var(--radius-full); }
-.v2-tech__tabs button:hover { color: var(--primary); }
-.v2-tech__tabs button.is-on { background: var(--primary); color: #fff; }
+.v2-tech__tabs button:hover { color: #111827; }
+.v2-tech__tabs button.is-on { background: var(--primary); color: #111827; }
 .v2-tech__item { background: var(--bg-soft); color: var(--on-surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .v2-tech__item span { color: var(--on-surface); }
-.v2-tech__item:hover { background: #fff; border-color: var(--primary); }
+.v2-tech__item:hover { background: #fff; border-color: var(--secondary); }
 
 /* ---------- Contact ---------- */
-.v2-contact { background: var(--hero-grad); color: #fff; }
-.v2-contact::before { background: radial-gradient(circle, rgba(13, 148, 136, 0.2), transparent 65%); }
-.v2-contact__info > p { color: rgba(255, 255, 255, 0.8); }
-.v2-contact__info li > span { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
-.v2-contact__info small { color: rgba(255, 255, 255, 0.72); }
-.v2-contact__info a:hover { color: var(--tertiary); }
-.v2-contact__card { background: #fff; color: var(--on-surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.v2-contact { background: var(--hero); color: #fff; }
+.v2-contact::before { display: none; }
+.v2-contact__info > p { color: rgba(255, 255, 255, 0.78); }
+.v2-contact__info li > span { background: transparent; color: var(--primary); border: 0; }
+.v2-contact__info small { color: rgba(255, 255, 255, 0.68); }
+.v2-contact__info a:hover { color: var(--primary); }
+.v2-contact__card { background: #fff; color: var(--ink); border: 0; border-radius: var(--radius-md); }
 
 /* ---------- Footer ---------- */
 .ft { background: var(--hero-deep); }
 
 /* ---------- Case Study Pages ---------- */
-.cs-hero { background: var(--hero-grad); color: #fff; }
-.cs-hero__grid { background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); }
-.cs-hero__orb { opacity: 0.18; }
+.cs-hero { background: var(--hero); color: #fff; }
+.cs-hero__grid { display: none; }
+.cs-hero__orb { display: none; }
 .cs-crumbs { color: rgba(255, 255, 255, 0.72); }
-.cs-crumbs span { color: var(--tertiary); }
-.cs-tag { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+.cs-crumbs span { color: var(--primary); }
+.cs-tag { background: transparent; border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .cs-hero__summary { color: rgba(255, 255, 255, 0.84); }
-.cs-hero .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.72); background: transparent; }
-.cs-hero .btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
+.cs-hero .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.54); background: transparent; }
+.cs-hero .btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }

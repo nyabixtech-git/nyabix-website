@@ -25,12 +25,12 @@ export default function FooterV2() {
       <div className="container">
         <div className="ft__cta">
           <h2>Ready to accelerate with AI?</h2>
-          <SectionLink href="#contact" className="btn btn--primary">Book a Strategy Call <Icon name="arrow" size={18} /></SectionLink>
+          {/* <SectionLink href="#contact" className="btn btn--primary">Book a Strategy Call <Icon name="arrow" size={18} /></SectionLink> */}
         </div>
 
         <div className="ft__top">
           <div className="ft__brand">
-            <Link to="/" className="ft__logo" onClick={() => pathname === '/' && toTop()}><img src={logo} alt="NYABIX" /></Link>
+            {/* <Link to="/" className="ft__logo" onClick={() => pathname === '/' && toTop()}><img src={logo} alt="NYABIX" /></Link> */}
             <p>Performance-led AI consultancy helping enterprise leaders ship faster, convert more, and scale with confidence.</p>
             <ul className="ft__contact">
               <li><Icon name="pin" size={16} />{company.address}</li>
