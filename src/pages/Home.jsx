@@ -1,17 +1,18 @@
 import { useEffect } from 'react';
 import HeroSlider from '../v2/HeroSlider';
 import {
-  AboutStrip, ServicesGrid, Industries, Work, SolutionsTech, Reviews, ContactBand,
+  TrustBar, AboutStrip, ServicesGrid, Industries, Work, SolutionsTech, Reviews, ContactBand,
 } from '../v2/Sections';
 
 export default function Home() {
   useEffect(() => {
-    document.title = 'NYABIX | Custom Software & AI Development Company';
+    document.title = 'NYABIX | Performance-Led AI & Software Consultancy';
   }, []);
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <HeroSlider />
+      <TrustBar />
       <AboutStrip />
       <ServicesGrid />
       {/* <AiBand /> */}

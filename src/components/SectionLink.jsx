@@ -1,21 +1,30 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 /**
- * Anchor for "#section" links that works on every page.
- * If the section exists on the current page it scrolls there;
- * otherwise it goes to the home page and scrolls to that section.
+ * Anchor for "#section" links that works from root and every subroute.
+ * On the home page it scrolls smoothly to the section;
+ * on subroutes it navigates cleanly to "/#section".
  */
 export default function SectionLink({ href = '', onClick, children, ...rest }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isHash = href.startsWith('#') && href.length > 1;
+  const resolvedHref = isHash ? `/${href}` : href;
 
   const handleClick = (e) => {
     onClick?.(e);
-    if (!href.startsWith('#') || href.length < 2) return;
-    if (!document.getElementById(href.slice(1))) {
+    if (!isHash) return;
+    const id = href.slice(1);
+    const el = document.getElementById(id);
+    if (pathname === '/' && el) {
       e.preventDefault();
-      navigate('/' + href);
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', `/#${id}`);
+      return;
     }
+    e.preventDefault();
+    navigate(`/#${id}`);
   };
 
-  return <a href={href} onClick={handleClick} {...rest}>{children}</a>;
+  return <a href={resolvedHref} onClick={handleClick} {...rest}>{children}</a>;
 }

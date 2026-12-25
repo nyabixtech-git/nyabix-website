@@ -46,16 +46,12 @@ export const technologies = [
     { name: 'n8n', category: 'AI & ML', logo: icon('n8n') },
 
     // SAP
-{ name: 'SAP S/4HANA', category: 'SAP', logo: icon('sap') },
-{ name: 'SAP BTP', category: 'SAP', logo: icon('sap') },
-// { name: 'SAP Fiori', category: 'SAP', logo: icon('sap') },
-{ name: 'ABAP', category: 'SAP', logo: icon('sap') },
-{ name: 'SAP HANA', category: 'SAP', logo: icon('sap') },
-{ name: 'SAPUI5', category: 'SAP', logo: icon('sap') },
-// { name: 'SAP CAP', category: 'SAP', logo: icon('sap') },
-{ name: 'SAP Integration Suite', category: 'SAP', logo: icon('sap') },
-// { name: 'SAP Analytics Cloud', category: 'SAP', logo: icon('sap') },
-// { name: 'SAP Build', category: 'SAP', logo: icon('sap') },
+    { name: 'SAP S/4HANA', category: 'SAP', logo: icon('sap') },
+    { name: 'SAP BTP (Cloud Foundry)', category: 'SAP', logo: icon('sap') },
+    { name: 'ABAP RAP & BOPF', category: 'SAP', logo: icon('sap') },
+    { name: 'SAP Fiori / UI5', category: 'SAP', logo: icon('sap') },
+    { name: 'OData & REST', category: 'SAP', logo: icon('sap') },
+    { name: 'SAP Integration Suite', category: 'SAP', logo: icon('sap') },
 ];
 
 export const techCategories = [

@@ -2,16 +2,36 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { Link } from 'react-router-dom';
 import { techCategories, getTechByCategory } from '../helpers/techStack';
-import { servicesV2, industries, solutions, clientsV2, aiBanner } from '../data/homeV2';
+import { servicesV2, industries, solutions, clientsV2, aiBanner, trustHighlights } from '../data/homeV2';
 import { caseStudies, company } from '../data/content';
 import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
+import PhoneSwap from '../components/PhoneSwap';
+import { SectionHeader } from '../components/ui';
 import '../components/Contact.css';
 import './ProposalPanel.css';
 import './Sections.css';
 
 const tabs = techCategories;
+
+/* ---------------- Why Choose Us / Trust Bar ---------------- */
+export function TrustBar() {
+  return (
+    <section className="v2-trust" id="why-choose-us" aria-label="Why choose Nyabix">
+      <div className="container">
+        <div className="v2-trust__grid">
+          {trustHighlights.map((item, i) => (
+            <Reveal className="v2-trust__item" key={item.title} delay={i * 60}>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /* ---------------- About strip ---------------- */
 export function AboutStrip() {
@@ -19,18 +39,20 @@ export function AboutStrip() {
     <section className="v2-about" id="about">
       <div className="container v2-about__grid">
         <Reveal variant="left">
-          <span className="eyebrow">Who we are</span>
-          <h2 className="v2-h2">A software partner that ships, <span className="grad-text">not just codes</span></h2>
+          <SectionHeader
+            title="Your consultancy for measurable AI momentum"
+            className="mb-0"
+          />
         </Reveal>
         <Reveal variant="right">
           <p className="v2-about__text">
-            NYABIX is a custom software development company. We design and build web platforms, mobile apps and AI
-            solutions for startups and growing businesses — with clear communication and delivery you can see.
+            NYABIX partners with enterprise leaders to move past hype. We design, engineer, and scale AI systems,
+            SAP integrations, and digital products with clear accountability and outcomes you can track.
           </p>
           <div className="v2-about__nums">
-            <div><strong>120+</strong><span>Projects delivered</span></div>
-            <div><strong>98%</strong><span>Client satisfaction</span></div>
-            <div><strong>8 yrs</strong><span>Building software</span></div>
+            <div><strong>140+</strong><span>Launches shipped</span></div>
+            <div><strong>98%</strong><span>Client retention</span></div>
+            <div><strong>3.4×</strong><span>Faster delivery</span></div>
           </div>
         </Reveal>
       </div>
@@ -43,21 +65,20 @@ export function ServicesGrid() {
   return (
     <section className="section" id="services">
       <div className="container">
-        <div className="v2-head">
-          <Reveal variant="left">
-            <span className="eyebrow">Our Services</span>
-            <h2 className="v2-h2">Everything you need to <span className="grad-text">launch & grow</span></h2>
-          </Reveal>
-          <Reveal variant="right"><p>From first prototype to millions of users, our teams cover strategy, design, engineering and support.</p></Reveal>
-        </div>
+        <Reveal>
+          <SectionHeader
+            title="Capabilities built for enterprise growth"
+            description="From executive AI roadmaps to high-volume production, our teams deliver clarity, speed, and lasting ROI."
+            align="split"
+          />
+        </Reveal>
         <div className="v2-services">
           {servicesV2.map((s, i) => (
-            <Reveal className="v2-svc" key={s.title} delay={(i % 3) * 100}>
-              <span className="v2-svc__num">0{i + 1}</span>
-              <span className="v2-svc__icon"><Icon name={s.icon} size={30} stroke={1.7} /></span>
+            <Reveal className="v2-svc" key={s.title} delay={(i % 3) * 60}>
+              <span className="v2-svc__icon"><Icon name={s.icon} size={22} stroke={1.7} /></span>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
-              <SectionLink href="#contact" className="v2-more">Explore More <Icon name="arrow" size={16} /></SectionLink>
+              <SectionLink href="#contact" className="v2-more">Discuss capability <Icon name="arrow" size={15} /></SectionLink>
             </Reveal>
           ))}
         </div>
@@ -71,18 +92,15 @@ export function AiBand() {
   return (
     <section className="v2-ai" id="ai">
       <div className="container">
-        <Reveal className="v2-ai__box" variant="zoom">
-          <div className="v2-ai__grid" aria-hidden="true" />
-          <div className="v2-ai__orb" aria-hidden="true" />
+        <Reveal className="v2-ai__box">
           <div className="v2-ai__copy">
-            <span className="v2-ai__kicker"><span className="hero__pulse" /> {aiBanner.kicker}</span>
             <h2>{aiBanner.title}</h2>
             <p>{aiBanner.body}</p>
-            <SectionLink href="#contact" className="btn btn--primary">{aiBanner.cta} <Icon name="arrow" size={18} /></SectionLink>
+            <SectionLink href="#contact" className="btn btn--primary">{aiBanner.cta} <Icon name="arrow" size={16} /></SectionLink>
           </div>
           <ul className="v2-ai__list">
-            {['AI chat assistants', 'Document & image AI', 'Predictive analytics', 'Workflow automation'].map((t, i) => (
-              <li key={t} style={{ '--i': i }}><Icon name="check" size={16} stroke={3} />{t}</li>
+            {['AI chat assistants', 'Document and image AI', 'Predictive analytics', 'Workflow automation'].map((t) => (
+              <li key={t}><Icon name="check" size={16} stroke={2.5} />{t}</li>
             ))}
           </ul>
         </Reveal>
@@ -91,36 +109,59 @@ export function AiBand() {
   );
 }
 
-/* ---------------- Industries ---------------- */
+/* ---------------- Industries We Serve ---------------- */
 export function Industries() {
   const [active, setActive] = useState(0);
+  const current = industries[active];
+
   return (
     <section className="section section--soft" id="industries">
       <div className="container">
-        <Reveal className="section-head">
-          <span className="eyebrow">Industries</span>
-          <h2>Industries we <span className="grad-text">serve</span></h2>
-          <p>Deep experience across sectors means fewer surprises and faster delivery.</p>
+        <Reveal>
+          <SectionHeader
+            title="Solutions tailored to your industry"
+            description="Select a sector to review typical workflows and deliverables we build."
+            align="split"
+          />
         </Reveal>
-        <div className="v2-ind">
-          {industries.map((ind, i) => (
-            <Reveal
-              key={ind.title}
-              delay={i * 70}
-              className={`v2-ind__tile ${i === active ? 'is-active' : ''}`}
-              onMouseEnter={() => setActive(i)}
-            >
-              <span className="v2-ind__icon"><Icon name={ind.icon} size={26} stroke={1.8} /></span>
-              <h3>{ind.title}</h3>
-              <p>{ind.body}</p>
-              <Icon name="arrow" size={18} className="v2-ind__go" />
-            </Reveal>
-          ))}
-          <Reveal delay={490} className="v2-ind__tile v2-ind__tile--cta">
-            <h3>Don't see your industry?</h3>
-            <p>We adapt quickly. Tell us about your space.</p>
-            <SectionLink href="#contact" className="v2-more v2-more--light">Talk to us <Icon name="arrow" size={16} /></SectionLink>
-          </Reveal>
+
+        <div className="ind-layout">
+          <div className="ind-list-wrap">
+            <div className="ind-list" role="tablist" aria-label="Industries we serve">
+              {industries.map((ind, i) => {
+                const isActive = i === active;
+                return (
+                  <button
+                    key={ind.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`ind-item ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setActive(i)}
+                    onMouseEnter={() => setActive(i)}
+                  >
+                    {ind.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="ind-detail" key={`detail-${current.title}`}>
+            <h3>{current.title}</h3>
+            <p className="ind-content__desc">{current.body}</p>
+            <ul className="ind-preview__list">
+              {(current.features || []).map((feat) => (
+                <li key={feat}>
+                  <Icon name="check" size={15} stroke={2.4} />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+            <SectionLink href="#contact" className="v2-more">
+              Explore {current.title} work <Icon name="arrow" size={15} />
+            </SectionLink>
+          </div>
         </div>
       </div>
     </section>
@@ -133,44 +174,42 @@ export function Work() {
   return (
     <section className="section" id="work">
       <div className="container">
-        <div className="v2-head">
-          <Reveal variant="left">
-            <span className="eyebrow">Case Studies</span>
-            <h2 className="v2-h2">Work that <span className="grad-text">speaks for itself</span></h2>
-          </Reveal>
-          <Reveal variant="right"><p>A few of the products we've designed, built and launched with our clients.</p></Reveal>
-        </div>
+        <Reveal>
+          <SectionHeader
+            title="Selected work and measurable outcomes"
+            description="Anonymized engagements where we delivered reliable, maintainable enterprise systems."
+            align="split"
+          />
+        </Reveal>
 
-        <Reveal variant="zoom">
-          <Link to={`/case-studies/${featured.slug}`} className="v2-feat" style={{ '--hue': featured.hue }}>
+        <Reveal>
+          <Link to={`/case-studies/${featured.slug}`} className="v2-feat">
             <div className="v2-feat__copy">
-              <div className="v2-tags"><span>{featured.tag}</span><span>{featured.platforms.join(' · ')}</span></div>
+              <p className="v2-meta">{featured.tag} / {featured.platforms.join(', ')}</p>
               <h3>{featured.title}</h3>
-              <p>{featured.summary}</p>
-              <div className="v2-feat__metric"><strong>{featured.metric}</strong><span>{featured.metricLabel}</span></div>
-              <span className="v2-more v2-more--light">View Case Study <Icon name="arrow" size={16} /></span>
+              <p className="v2-feat__summary">{featured.summary}</p>
+              <span className="v2-more v2-more--light">Read case study <Icon name="arrow" size={15} /></span>
             </div>
-            <div className="v2-feat__art" aria-hidden="true">
-              <div className="v2-feat__win"><i /><i /><i />
-                <div><b /><b /><b /><em /></div>
-              </div>
+            <div className="v2-feat__metric">
+              <strong>{featured.metric}</strong>
+              <span>{featured.metricLabel}</span>
             </div>
           </Link>
         </Reveal>
 
         <div className="v2-work">
           {rest.map((c, i) => (
-            <Reveal key={c.slug} delay={(i % 2) * 120}>
-              <Link to={`/case-studies/${c.slug}`} className="v2-case" style={{ '--hue': c.hue }}>
-                <div className="v2-case__top">
-                  <span className="v2-case__logo">{c.title.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
-                  <div className="v2-tags v2-tags--dark"><span>{c.tag}</span><span>{c.platforms[0]}</span></div>
-                </div>
+            <Reveal key={c.slug} delay={(i % 2) * 60}>
+              <Link to={`/case-studies/${c.slug}`} className="v2-case">
+                <p className="v2-meta">{c.tag}, {c.platforms[0]}</p>
                 <h3>{c.title}</h3>
-                <p>{c.body}</p>
+                <p className="v2-case__body">{c.body}</p>
                 <div className="v2-case__foot">
-                  <div className="v2-case__metric"><strong>{c.metric}</strong><span>{c.metricLabel}</span></div>
-                  <span className="v2-case__go"><Icon name="arrow" size={18} /></span>
+                  <div className="v2-case__metric">
+                    <strong>{c.metric}</strong>
+                    <span>{c.metricLabel}</span>
+                  </div>
+                  <Icon name="arrow" size={18} />
                 </div>
               </Link>
             </Reveal>
@@ -181,23 +220,21 @@ export function Work() {
   );
 }
 
-/* ---------------- Clients marquee ---------------- */
+/* ---------------- Clients marquee (optional export) ---------------- */
 export function Clients() {
   const rowA = clientsV2.slice(0, 6);
   const rowB = clientsV2.slice(6);
-  const Logo = ({ name, i }) => (
-    <span className="v2-client"><i style={{ '--h': i * 23 }} />{name}</span>
-  );
+  const Logo = ({ name }) => <span className="v2-client">{name}</span>;
   return (
     <section className="v2-clients">
       <div className="container">
-        <Reveal as="p" className="v2-clients__title">Trusted by startups and growing businesses</Reveal>
+        <p className="v2-clients__title">Trusted by growing enterprises</p>
       </div>
       <div className="marquee" style={{ '--speed': '32s' }}>
-        <div className="marquee__track">{[...rowA, ...rowA, ...rowA, ...rowA].map((n, i) => <Logo key={i} name={n} i={i} />)}</div>
+        <div className="marquee__track">{[...rowA, ...rowA, ...rowA, ...rowA].map((n, i) => <Logo key={i} name={n} />)}</div>
       </div>
       <div className="marquee marquee--reverse" style={{ '--speed': '36s' }}>
-        <div className="marquee__track">{[...rowB, ...rowB, ...rowB, ...rowB].map((n, i) => <Logo key={i} name={n} i={i + 6} />)}</div>
+        <div className="marquee__track">{[...rowB, ...rowB, ...rowB, ...rowB].map((n, i) => <Logo key={i} name={n} />)}</div>
       </div>
     </section>
   );
@@ -205,8 +242,21 @@ export function Clients() {
 
 /* ---------------- Solutions + tech stack ---------------- */
 export function SolutionsTech() {
-
   const [tab, setTab] = useState(tabs[0]);
+  const activeItems = getTechByCategory(tab);
+
+  const handleTabKeyDown = (e, i) => {
+    let next = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    setTab(tabs[next]);
+    const list = e.currentTarget.parentElement;
+    list?.querySelectorAll('[role="tab"]')[next]?.focus();
+  };
 
   return (
     <section className="section section--dark v2-sol" id="solutions">
@@ -214,17 +264,16 @@ export function SolutionsTech() {
       <div className="container">
         <div className="v2-sol__grid">
           <Reveal variant="left" className="v2-sol__intro">
-            <span className="eyebrow">Solutions</span>
-            <h2 className="v2-h2">{solutions.title}</h2>
+            <h2>{solutions.title}</h2>
             <p>{solutions.body}</p>
-            <SectionLink href="#contact" className="btn btn--primary">Get a Free Consultation <Icon name="arrow" size={18} /></SectionLink>
+            <SectionLink href="#contact" className="btn btn--primary">Book a Strategy Call <Icon name="arrow" size={16} /></SectionLink>
           </Reveal>
           <div className="v2-sol__tiles">
-            {solutions.items.map((s, i) => (
-              <Reveal className="v2-sol__tile" key={s.label} delay={i * 60}>
-                <Icon name={s.icon} size={26} stroke={1.7} />
+            {solutions.items.map((s) => (
+              <div className="v2-sol__tile" key={s.label}>
+                <Icon name={s.icon} size={20} stroke={1.7} />
                 <span>{s.label}</span>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -271,98 +320,39 @@ export function SolutionsTech() {
   );
 }
 
-/* ---------------- Reviews carousel ---------------- */
-
+/* ---------------- Client partnerships ---------------- */
 export function Reviews() {
   const clients = [
-    {
-      name: "PARCO",
-      logo: "/nyabix-website/parco-logo.png",
-      style: { width: "155px", height: "65px" },
-    },
-    {
-      name: "Pakistan State Oil",
-      logo: "/nyabix-website/pso-logo.png",
-      style: { width: "150px", height: "65px" },
-    },
-    // {
-    //   name: "Saudi Cargo",
-    //   logo: "/nyabix-website/saudi-cargo-logo.svg.webp",
-    //   style: { width: "170px", height: "75px" },
-    // },
-    {
-      name: "Indus Motors (IMC)",
-      logo: "/nyabix-website/indus-motors-logo.jfif",
-      style: { width: "145px", height: "70px" },
-    },
-    {
-      name: "Moonshot Technologies",
-      logo: "/nyabix-website/moonshot-logo.webp",
-      style: { width: "195px", height: "90px" },
-    },
+    { name: 'PARCO', logo: '/parco-logo.png' },
+    { name: 'Pakistan State Oil', logo: '/pso-logo.png' },
+    { name: 'Indus Motors (IMC)', logo: '/indus-motors-logo.jfif' },
+    { name: 'Moonshot Technologies', logo: '/moonshot-logo.webp' },
   ];
 
   return (
-    <section className="section clients-section" id="clients">
+    <section className="section v2-partners" id="clients">
       <div className="container">
+        <Reveal>
+          <SectionHeader
+            title="Trusted by industry leaders"
+            description="Long-term partnerships built on dependable engineering and clear delivery."
+            align="split"
+          />
+        </Reveal>
 
-        <div className="v2-head clients-heading">
-          <Reveal variant="left">
-            <span className="eyebrow">Our Clients</span>
-            <h2 className="v2-h2">
-              Trusted by <span className="grad-text">Industry Leaders</span>
-            </h2>
-            <p>
-              Building meaningful partnerships through technology,
-              innovation, and reliable digital solutions.
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="clients-marquee">
-          <div className="clients-track">
-
-            {[1, 2].map((group) => (
-              <div
-                className="clients-group"
-                key={group}
-                aria-hidden={group === 2 ? "true" : undefined}
-              >
-                {clients.map((client) => (
-                  <div className="clients-logo" key={client.name}>
-                    <img
-                      src={client.logo}
-                      alt={group === 1 ? client.name : ""}
-                      loading="lazy"
-                      style={{
-                        ...client.style,
-                        objectFit: "contain",
-                        display: "block",
-                        filter: "none",
-                        opacity: 1,
-                        transition: "transform 0.3s ease, filter 0.3s ease",
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
-
-          </div>
-        </div>
-
-        <div className="clients-bottom">
-          <span>Partnerships built on trust and excellence.</span>
-        </div>
-
+        <ul className="v2-partners__grid">
+          {clients.map((client) => (
+            <li className="v2-partners__logo" key={client.name}>
+              <img src={client.logo} alt={client.name} loading="lazy" />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-
 /* ---------------- Contact band ---------------- */
-
 export function ContactBand() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -378,27 +368,30 @@ export function ContactBand() {
     const companyName = formData.get('company');
 
     const templateParams = {
-      from_name: formData.get('from_name'),
-      from_email: formData.get('from_email'),
-      phone: formData.get('phone') || 'Not provided',
-      services: companyName ? `Company: ${companyName}` : 'General Contact Form',
-      message: formData.get('message') || 'No project details provided',
-      to_email: 'nyabix.tech@gmail.com',
+      from_name: String(formData.get('from_name') || '').trim(),
+      from_email: String(formData.get('from_email') || '').trim(),
+      phone: String(formData.get('phone') || '').trim() || 'Not provided',
+      services: companyName ? `Company: ${String(companyName).trim()}` : 'General Contact Form',
+      message: String(formData.get('message') || '').trim() || 'No project details provided',
+      to_email: company.email,
     };
 
-    try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        templateParams,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
+    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
+    if (!serviceID || !templateID || !publicKey) {
+      setError('Our inquiry service is temporarily unavailable. Please email us directly.');
+      setLoading(false);
+      return;
+    }
+
+    try {
+      await emailjs.send(serviceID, templateID, templateParams, publicKey);
       setSent(true);
       form.reset();
-    } catch (err) {
-      console.error('Email sending failed:', err);
-      setError('Unable to send your request. Please try again or contact us directly.');
+    } catch {
+      setError('Unable to send your request. Please try again or email us directly.');
     } finally {
       setLoading(false);
     }
@@ -408,26 +401,34 @@ export function ContactBand() {
     <section className="v2-contact" id="contact">
       <div className="container v2-contact__grid">
         <Reveal variant="left" className="v2-contact__info">
-          <span className="eyebrow">Contact Us</span>
-          <h2 className="v2-h2">Let's talk about your <span className="v2-hl">next project</span></h2>
-          <p>Share your idea and get a free consultation, estimate and timeline from our team.</p>
+          <h2>Discuss your project</h2>
+          <p>Share a brief outline and we will reply with a scoped consultation, timeline, and next steps.</p>
           <ul>
-            <li><span><Icon name="pin" size={18} /></span><div><small>Headquarters</small>{company.address}</div></li>
-            <li><span><Icon name="phone" size={18} /></span><div><small>Call us</small><a href={company.phoneHref}>{company.phone}</a></div></li>
-            <li><span><Icon name="mail" size={18} /></span><div><small>Email</small><a href={`mailto:${company.email}`}>{company.email}</a></div></li>
+            <li>
+              <Icon name="pin" size={18} />
+              <div><small>Headquarters</small>{company.address}</div>
+            </li>
+            <li>
+              <Icon name="phone" size={18} />
+              <div><small>Phone</small><a href={company.phoneHref}><PhoneSwap /></a></div>
+            </li>
+            <li>
+              <Icon name="mail" size={18} />
+              <div><small>Email</small><a href={`mailto:${company.email}`}>{company.email}</a></div>
+            </li>
           </ul>
         </Reveal>
         <Reveal variant="right" className="v2-contact__card">
           {sent ? (
             <div className="v2-contact__done">
-              <span><Icon name="check" size={32} stroke={3} /></span>
-              <h3>Thank you!</h3>
-              <p>We'll get back to you within one business day.</p>
-              <button className="btn btn--outline" onClick={() => setSent(false)}>Send another</button>
+              <span><Icon name="check" size={28} stroke={2.5} /></span>
+              <h3>Inquiry sent</h3>
+              <p>We will reply within one business day.</p>
+              <button type="button" className="btn btn--outline" onClick={() => setSent(false)}>Send another inquiry</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <h3>Request a Proposal</h3>
+              <h3>Request a consultation</h3>
               <div className="field-row">
                 <label className="field"><input name="from_name" required placeholder=" " /><span>Full name</span></label>
                 <label className="field"><input name="from_email" required type="email" placeholder=" " /><span>Email</span></label>
@@ -436,11 +437,11 @@ export function ContactBand() {
                 <label className="field"><input name="phone" type="tel" placeholder=" " /><span>Phone</span></label>
                 <label className="field"><input name="company" placeholder=" " /><span>Company</span></label>
               </div>
-              <label className="field"><textarea name="message" rows={4} required placeholder=" " /><span>Tell us about your project</span></label>
-              <label className="pp__consent"><input type="checkbox" required /> I agree to be contacted about my request.</label>
+              <label className="field"><textarea name="message" rows={4} required placeholder=" " /><span>Project details</span></label>
+              <label className="pp__consent"><input type="checkbox" required /> I agree to be contacted about this request.</label>
               {error && <p role="alert" className="pp__error">{error}</p>}
               <button className="btn btn--primary" type="submit" disabled={loading}>
-                {loading ? 'Sending...' : 'Submit'} {!loading && <Icon name="arrow" size={18} />}
+                {loading ? 'Sending...' : 'Send inquiry'} {!loading && <Icon name="arrow" size={16} />}
               </button>
             </form>
           )}

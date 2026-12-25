@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { company } from '../data/content';
 import Icon from '../components/Icon';
+import PhoneSwap from '../components/PhoneSwap';
 import './ProposalPanel.css';
 
 const services = ['AI / ML', 'Web App', 'Mobile App', 'UI/UX', 'DevOps', 'Other'];
@@ -13,10 +14,11 @@ export default function ProposalPanel({ open, onClose }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [open, onClose]);
 
   const toggle = (s) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
@@ -29,35 +31,30 @@ export default function ProposalPanel({ open, onClose }) {
     const formData = new FormData(form);
 
     const templateParams = {
-      from_name: formData.get('from_name'),
-      from_email: formData.get('from_email'),
-      phone: formData.get('phone') || 'Not provided',
+      from_name: String(formData.get('from_name') || '').trim(),
+      from_email: String(formData.get('from_email') || '').trim(),
+      phone: String(formData.get('phone') || '').trim() || 'Not provided',
       services: picked.join(', ') || 'Not specified',
-      message: formData.get('message') || 'No project details provided',
-      to_email: 'nyabix.tech@gmail.com',
+      message: String(formData.get('message') || '').trim() || 'No project details provided',
+      to_email: company.email,
     };
 
     const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-    console.log({ serviceID, templateID, publicKey, templateParams });
+    if (!serviceID || !templateID || !publicKey) {
+      setError('Our inquiry service is temporarily unavailable. Please email us directly.');
+      setLoading(false);
+      return;
+    }
 
     try {
-      await emailjs.send(
-        serviceID,
-        templateID,
-        templateParams,
-        publicKey
-      );
-
-      console.log('Email sent successfully');
-
+      await emailjs.send(serviceID, templateID, templateParams, publicKey);
       setSent(true);
       form.reset();
       setPicked(['Web App']);
-    } catch (err) {
-      console.error('Email sending failed:', err);
+    } catch {
       setError('Unable to send your request. Please try again or contact us directly.');
     } finally {
       setLoading(false);
@@ -100,7 +97,7 @@ export default function ProposalPanel({ open, onClose }) {
                 {loading ? 'Sending...' : 'Submit'} {!loading && <Icon name="arrow" size={18} />}
               </button>
             </form>
-            <p className="pp__alt">Prefer to talk? <a href={company.phoneHref}>{company.phone}</a></p>
+            <p className="pp__alt">Prefer to talk? <a href={company.phoneHref}><PhoneSwap /></a></p>
           </>
         )}
       </aside>

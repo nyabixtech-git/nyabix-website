@@ -17,7 +17,7 @@ export function runPreloader(minMs = 1800) {
     else window.addEventListener('load', res, { once: true });
   });
   const fonts = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-  const cap = new Promise((res) => setTimeout(res, 6000));
+  const cap = new Promise((res) => setTimeout(res, 1000));
 
   Promise.race([Promise.all([loaded, fonts]), cap]).then(() => {
     const wait = Math.max(0, minMs - (performance.now() - start));

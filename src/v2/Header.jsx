@@ -6,6 +6,7 @@ import { company } from '../data/content';
 import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
 import ProposalPanel from './ProposalPanel';
+import PhoneSwap from '../components/PhoneSwap';
 import './Header.css';
 
 function NavItem({ item, onNavigate }) {
@@ -36,6 +37,7 @@ export default function Header() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <header className={`hd ${scrolled ? 'hd--scrolled' : ''}`}>
         {/* Top AI strip */}
         {/* {!stripClosed && (
@@ -90,9 +92,15 @@ export default function Header() {
           </nav>
 
           <div className="hd__right">
-            <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> {company.phone}</a>
-            <button className="hd__cta" onClick={() => setPanelOpen(true)}>Estimate Project</button>
-            <button className={`hd__burger ${menuOpen ? 'is-open' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
+            <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> <PhoneSwap /></a>
+            <button className="hd__cta" onClick={() => setPanelOpen(true)}>Book a Strategy Call</button>
+            <button
+              className={`hd__burger ${menuOpen ? 'is-open' : ''}`}
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
               <span /><span />
             </button>
           </div>
@@ -100,7 +108,7 @@ export default function Header() {
       </header>
 
       {/* Mobile full-screen menu */}
-      <div className={`hd-mobile ${menuOpen ? 'is-open' : ''}`}>
+      <div id="mobile-menu" className={`hd-mobile ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <ul>
           {navV2.map((item, i) => (
             <li key={item.label} style={{ '--i': i }}>
@@ -120,8 +128,8 @@ export default function Header() {
           ))}
         </ul>
         <div className="hd-mobile__foot">
-          <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> {company.phone}</a>
-          <button className="hd__cta" onClick={() => { closeMenu(); setPanelOpen(true); }}>Estimate Project</button>
+          <a href={company.phoneHref} className="hd__phone"><Icon name="phone" size={16} /> <PhoneSwap /></a>
+          <button className="hd__cta" onClick={() => { closeMenu(); setPanelOpen(true); }}>Book a Strategy Call</button>
         </div>
       </div>
 
