@@ -16,4 +16,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 );
 
-runPreloader(600);
+runPreloader(1000);
