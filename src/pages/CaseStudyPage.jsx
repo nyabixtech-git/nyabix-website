@@ -6,7 +6,7 @@ import useCountUp from '../hooks/useCountUp';
 import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
 import CaseMockup from '../components/CaseMockup';
-import Contact from '../components/Contact';
+import { ContactBand } from '../v2/Sections';
 import NotFound from './NotFound';
 import '../components/CaseStudies.css';
 import './CaseStudyPage.css';
@@ -89,7 +89,7 @@ function CaseStudyContent({ slug }) {
           </div>
 
           <div className="cs-hero__visual anim" style={{ '--d': '0.35s' }}>
-            <CaseMockup variant={cs.visual} title={cs.title} />
+            <CaseMockup variant="overview" title={cs.title} data={cs} />
             <div className="cs-hero__chip">
               <strong>{cs.metric}</strong>
               <span>{cs.metricLabel}</span>
@@ -202,7 +202,7 @@ function CaseStudyContent({ slug }) {
           </Reveal>
           <div className="cs-solution__grid">
             <Reveal className="cs-solution__visual" variant="left">
-              <CaseMockup variant={altVisual} title={cs.title} />
+              <CaseMockup variant="pipeline" title={cs.title} data={cs} />
             </Reveal>
             <div className="cs-features">
               {cs.solution.features.map((f, i) => (
@@ -338,7 +338,7 @@ function CaseStudyContent({ slug }) {
         </div>
       </section>
 
-      <Contact />
+      <ContactBand />
     </main>
   );
 }

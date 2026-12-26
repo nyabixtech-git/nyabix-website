@@ -14,8 +14,35 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style id="preloader-css">
+      #preloader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 42%,#fff 0%,#f5f7fa 100%);transition:opacity .45s ease,transform .5s ease,visibility .5s}
+      #preloader.pre--done{opacity:0;visibility:hidden;transform:scale(1.03)}
+      .pre__box{display:grid;justify-items:center;gap:22px;padding:24px}
+      .pre__logo{position:relative;width:min(60vw,240px);overflow:hidden;animation:pre-wipe .55s cubic-bezier(.22,1,.36,1) .05s both}
+      .pre__logo img{display:block;width:100%;height:auto}
+      .pre__logo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:pre-shine 1s ease-in-out .35s infinite}
+      .pre__bar{width:min(50vw,180px);height:3px;border-radius:3px;background:rgba(4,121,245,.18);overflow:hidden}
+      .pre__bar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:#0479f5;animation:pre-bar .6s cubic-bezier(.22,1,.36,1) .05s forwards}
+      #preloader.pre--done .pre__bar i{animation:none;transform:scaleX(1);transition:transform .2s}
+      .pre__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+      @keyframes pre-wipe{from{clip-path:inset(0 100% 0 0);opacity:.4;transform:translateY(6px)}to{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+      @keyframes pre-shine{to{transform:translateX(120%)}}
+      @keyframes pre-bar{to{transform:scaleX(.92)}}
+      body.is-loading{overflow:hidden}
+      body.is-loading .anim{animation-play-state:paused}
+      @media (prefers-reduced-motion:reduce){.pre__logo{animation:none}.pre__logo::after{display:none}.pre__bar i{animation:none;transform:scaleX(.6)}}
+    </style>
+    <noscript><style>#preloader{display:none!important}</style></noscript>
   </head>
   <body>
+    <div id="preloader" role="status" aria-live="polite">
+      <div class="pre__box">
+        <div class="pre__logo"><img id="preloader-logo" alt="NYABIX" /></div>
+        <div class="pre__bar"><i></i></div>
+        <span class="pre__sr">Loading</span>
+      </div>
+    </div>
+    <script>document.body.classList.add("is-loading")</script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
