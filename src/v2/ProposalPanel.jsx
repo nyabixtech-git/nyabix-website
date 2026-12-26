@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { company } from '../data/content';
 import Icon from '../components/Icon';
-import PhoneSwap from '../components/PhoneSwap';
 import './ProposalPanel.css';
 
 const services = ['AI / ML', 'Web App', 'Mobile App', 'UI/UX', 'DevOps', 'Other'];
@@ -97,7 +96,7 @@ export default function ProposalPanel({ open, onClose }) {
                 {loading ? 'Sending...' : 'Submit'}
               </button>
             </form>
-            <p className="pp__alt">Prefer to talk? <a href={company.phoneHref}><PhoneSwap /></a></p>
+            <p className="pp__alt">Prefer to talk? <a href={company.phoneHref}>{company.phoneDigits}</a></p>
           </>
         )}
       </aside>

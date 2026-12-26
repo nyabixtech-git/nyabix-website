@@ -3,7 +3,6 @@ import { footerV2, locations } from '../data/homeV2';
 import { company } from '../data/content';
 import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
-import PhoneSwap from '../components/PhoneSwap';
 import './FooterV2.css';
 
 export default function FooterV2() {
@@ -32,7 +31,7 @@ export default function FooterV2() {
             <ul className="ft__contact">
               <li><Icon name="pin" size={16} />{company.address}</li>
               <li><Icon name="mail" size={16} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
-              <li><Icon name="phone" size={16} /><a href={company.phoneHref}><PhoneSwap /></a></li>
+              <li><Icon name="phone" size={16} /><a href={company.phoneHref}>{company.phoneDigits}</a></li>
             </ul>
           </div>
           {footerV2.map((col) => (

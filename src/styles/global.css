@@ -147,46 +147,56 @@ p { margin: 0; max-width: 65ch; }
 /* Keep headings clean single-color (no mid-headline accent spans) */
 .grad-text { color: inherit; }
 
-/* Primary & outline buttons — architectural left-bar fill sweep */
+/* Primary & outline buttons — calm Apple-inspired pill style */
 .btn {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 0 24px; border-radius: 2px; border: 1px solid transparent;
-  font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); letter-spacing: 0.015em; line-height: 1.2; white-space: nowrap;
-  overflow: hidden; isolation: isolate;
-  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 .btn svg { transition: transform var(--dur-fast) var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: scale(0.98); }
 .btn--primary {
   background: var(--primary);
   color: #111827;
   border-color: var(--primary);
 }
-.btn--primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 0;
-  background: #111827;
-  z-index: -1;
-  transition: width 260ms var(--ease);
-}
 .btn--primary:hover {
-  color: #FF8A00;
-  border-color: var(--primary);
-}
-.btn--primary:hover::before {
-  width: 100%;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #111827;
 }
 .btn--ghost, .btn--secondary {
-  background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.48);
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
 }
 .btn--ghost:hover, .btn--secondary:hover {
-  background: rgba(255, 255, 255, 0.1); border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
 }
-.btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn--outline:hover { background: #111827; color: #fff; border-color: #111827; }
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(17, 24, 39, 0.25);
+}
+.btn--outline:hover {
+  background: rgba(17, 24, 39, 0.05);
+  border-color: var(--ink);
+}
 
 /* Subtle scroll reveal (never stuck hidden under reduced motion) */
 .reveal {

@@ -11,31 +11,29 @@
 
 .v2-hl, .cs-hl { color: inherit; background: none; -webkit-text-fill-color: currentColor; }
 
-/* ---------- Header ---------- */
-.hd { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+/* ---------- Header (Apple-style frosted translucent bar) ---------- */
+.hd {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
 .hd__cta {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
   background: var(--primary);
   color: #111827;
   border: 1px solid var(--primary);
-  border-radius: 2px;
-  font-weight: 600;
-  letter-spacing: 0.015em;
-  transition: color 260ms var(--ease), border-color 260ms var(--ease), transform var(--dur-fast) var(--ease);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-.hd__cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 0;
-  background: #111827;
-  z-index: -1;
-  transition: width 260ms var(--ease);
+.hd__cta:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #111827;
 }
-.hd__cta:hover { color: #FF8A00; border-color: var(--primary); }
-.hd__cta:hover::before { width: 100%; }
+.hd__cta:active { transform: scale(0.98); }
 .hd__link svg { color: var(--secondary); }
 
 /* ---------- Services & Tech Stack ---------- */

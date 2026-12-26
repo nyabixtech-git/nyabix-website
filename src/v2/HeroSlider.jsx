@@ -1,10 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { slides } from '../data/homeV2';
+import { useState } from 'react';
 import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
 import './HeroSlider.css';
-
-const DURATION = 7000;
 
 const SAP_CERTS = [
   {
@@ -13,7 +10,7 @@ const SAP_CERTS = [
     full: 'SAP Certified Development Associate - SAP Fiori Application Developer',
   },
   {
-    label: 'ABAP with SAP NetWeaver 7.5',
+    label: 'ABAP with SAP NetWeaver 7.50',
     tier: 'Development Associate',
     full: 'SAP Certified Development Associate - ABAP with SAP NetWeaver 7.50',
   },
@@ -29,97 +26,137 @@ const SAP_CERTS = [
   },
 ];
 
-export default function HeroSlider() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const tabRefs = useRef([]);
-  const total = slides.length;
-  const active = slides[index];
+const LAYERS = [
+  {
+    name: 'Experience',
+    tools: ['Web', 'Mobile', 'Portals', 'Dashboards'],
+  },
+  {
+    name: 'Applications',
+    tools: ['Business Logic', 'Workflows', 'Services'],
+  },
+  {
+    name: 'Intelligence & Integration',
+    tools: ['AI', 'APIs', 'Automation', 'Data'],
+  },
+];
 
-  const go = (i) => setIndex((i + total) % total);
+const CORE_STATES = [
+  {
+    label: 'Technology foundation',
+    tag: 'Existing systems',
+    note: 'A connected architecture built around your existing technology.',
+  },
+  {
+    label: 'Technology foundation',
+    tag: 'Modernized systems',
+    note: 'The foundation evolves. Application layers remain independent.',
+  },
+  {
+    label: 'Technology foundation',
+    tag: 'Cloud + AI ecosystem',
+    note: 'New technologies integrate without rebuilding everything above.',
+  },
+];
 
-  const handleTabKeyDown = (e, i) => {
-    let next = null;
-    if (e.key === 'ArrowRight') next = (i + 1) % total;
-    else if (e.key === 'ArrowLeft') next = (i - 1 + total) % total;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = total - 1;
-    if (next === null) return;
-    e.preventDefault();
-    go(next);
-    tabRefs.current[next]?.focus();
+function RefreshIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </svg>
+  );
+}
+
+function SoftwareStack() {
+  const [step, setStep] = useState(0);
+  const current = CORE_STATES[step];
+  const upgraded = step > 0;
+  const isLast = step === CORE_STATES.length - 1;
+
+  const handleAction = () => {
+    setStep((prev) => (prev + 1) % CORE_STATES.length);
   };
 
-  useEffect(() => {
-    if (paused) return undefined;
-    const t = setTimeout(() => go(index + 1), DURATION);
-    return () => clearTimeout(t);
-  }, [index, paused]); // eslint-disable-line react-hooks/exhaustive-deps
-
   return (
-    <section
-      className="hx-hero"
-      id="top"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div className="container hx-hero__inner">
-        <div className="hx-hero__masthead" key={`copy-${index}`}>
-          <h1>{active.title}</h1>
-          <p className="hx-hero__lead">{active.body}</p>
-          <div className="hx-hero__actions">
-            <SectionLink href="#contact" className="btn btn--primary">
-              {active.primary}
+    <div className="stack" aria-label="Interactive technology-independent software architecture">
+      <ul>
+        {LAYERS.map((layer) => (
+          <li key={layer.name} className={upgraded ? 'is-stable' : undefined}>
+            <strong>
+              {upgraded && <span className="stack__dot" aria-hidden="true" />}
+              {layer.name}
+            </strong>
+
+            <span className="stack__tags">
+              {layer.tools.map((tool) => (
+                <code key={tool}>{tool}</code>
+              ))}
+            </span>
+          </li>
+        ))}
+
+        <li className="stack__core" key={current.tag}>
+          <strong>{current.label}</strong>
+          <span className="stack__tags">
+            <code>{current.tag}</code>
+          </span>
+        </li>
+      </ul>
+
+      <div className="stack__foot">
+        <p aria-live="polite">{current.note}</p>
+        <button
+          type="button"
+          className={isLast ? 'stack__action stack__action--reset' : 'stack__action'}
+          onClick={handleAction}
+        >
+          {isLast && <RefreshIcon />}
+          {isLast ? 'Reset' : upgraded ? 'Evolve again' : 'Evolve systems'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function HeroSlider() {
+  return (
+    <section className="hx-hero" id="top">
+      <div className="container">
+        <div className="hx-hero__top">
+          <div className="hx-hero__copy">
+            <h1>Software that still works after the next upgrade.</h1>
+            <p>
+              We have 9+ years of SAP delivery behind us. We also build web and
+              mobile products.
+            </p>
+            <SectionLink href="#contact" className="btn btn--outline">
+              Talk to the team
             </SectionLink>
           </div>
+
+          <SoftwareStack />
         </div>
 
-        <div className="hx-hero__bar">
-          <div className="hx-hero__tabs" role="tablist" aria-label="Core focus areas">
-            {slides.map((s, i) => {
-              const isActive = i === index;
-              return (
-                <button
-                  key={s.kicker}
-                  ref={(el) => { tabRefs.current[i] = el; }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  tabIndex={isActive ? 0 : -1}
-                  className={`hx-hero__tab ${isActive ? 'is-active' : ''}`}
-                  onClick={() => go(i)}
-                  onKeyDown={(e) => handleTabKeyDown(e, i)}
-                >
-                  {s.shortLabel || s.kicker}
-                  {isActive && (
-                    <i
-                      className="hx-hero__tab-bar"
-                      key={`bar-${index}`}
-                      style={{
-                        animationDuration: `${DURATION}ms`,
-                        animationPlayState: paused ? 'paused' : 'running',
-                      }}
-                    />
-                  )}
-                </button>
-              );
-            })}
+        <div className="hx-hero__certs">
+          <div className="hx-hero__certs-head">
+            <Icon name="award" size={16} stroke={2} />
+            <span>SAP credentials</span>
           </div>
-
-          <p className="hx-hero__outcome">
-            <strong>{active.metric || '3.4×'}</strong> {active.metricLabel || 'faster delivery to production'}
-          </p>
-        </div>
-
-        <div className="hx-certs" aria-label="SAP-certified delivery team">
-          <div className="hx-certs__head">
-            <Icon name="award" size={18} stroke={1.9} />
-            <span className="hx-certs__title">SAP-certified delivery team</span>
-          </div>
-          <ul className="hx-certs__list">
+          <ul className="hx-hero__certs-list">
             {SAP_CERTS.map((cert) => (
-              <li className="hx-cert-item" key={cert.label} title={cert.full}>
-                <Icon name="shield" size={16} stroke={1.9} />
+              <li key={cert.label} title={cert.full}>
+                <Icon name="shield" size={15} stroke={2} />
                 <div>
                   <strong>{cert.label}</strong>
                   <span>{cert.tier}</span>

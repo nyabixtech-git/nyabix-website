@@ -7,7 +7,6 @@ import { caseStudies, company } from '../data/content';
 import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
 import SectionLink from '../components/SectionLink';
-import PhoneSwap from '../components/PhoneSwap';
 import { SectionHeader } from '../components/ui';
 import '../components/Contact.css';
 import './ProposalPanel.css';
@@ -411,7 +410,7 @@ export function ContactBand() {
             </li>
             <li>
               <Icon name="phone" size={18} />
-              <div><small>Phone</small><a href={company.phoneHref}><PhoneSwap /></a></div>
+              <div><small>Phone</small><a href={company.phoneHref}>{company.phoneDigits}</a></div>
             </li>
             <li>
               <Icon name="mail" size={18} />
