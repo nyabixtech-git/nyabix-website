@@ -322,11 +322,12 @@ export function SolutionsTech() {
 
 /* ---------------- Client partnerships ---------------- */
 export function Reviews() {
+  const base = import.meta.env.BASE_URL;
   const clients = [
-    { name: 'PARCO', logo: '/parco-logo.png' },
-    { name: 'Pakistan State Oil', logo: '/pso-logo.png' },
-    { name: 'Indus Motors (IMC)', logo: '/indus-motors-logo.jfif' },
-    { name: 'Moonshot Technologies', logo: '/moonshot-logo.webp' },
+    { name: 'PARCO', logo: `${base}parco-logo.png` },
+    { name: 'Pakistan State Oil', logo: `${base}pso-logo.png` },
+    { name: 'Indus Motors (IMC)', logo: `${base}indus-motors-logo.jfif` },
+    { name: 'Moonshot Technologies', logo: `${base}moonshot-logo.webp` },
   ];
 
   return (

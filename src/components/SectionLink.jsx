@@ -1,15 +1,16 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 
 /**
- * Anchor for "#section" links that works from root and every subroute.
+ * Anchor for "#section" links that works from root, subpaths, and every subroute.
  * On the home page it scrolls smoothly to the section;
- * on subroutes it navigates cleanly to "/#section".
+ * on subroutes it navigates cleanly to "/#section" (relative to router basename).
  */
 export default function SectionLink({ href = '', onClick, children, ...rest }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const isHash = href.startsWith('#') && href.length > 1;
-  const resolvedHref = isHash ? `/${href}` : href;
+  const base = import.meta.env.BASE_URL || '/';
+  const resolvedHref = isHash ? `${base}${href}` : href;
 
   const handleClick = (e) => {
     onClick?.(e);
@@ -19,7 +20,7 @@ export default function SectionLink({ href = '', onClick, children, ...rest }) {
     if (pathname === '/' && el) {
       e.preventDefault();
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `/#${id}`);
+      window.history.replaceState(null, '', `${base}#${id}`);
       return;
     }
     e.preventDefault();
