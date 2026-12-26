@@ -712,7 +712,8 @@
   .v2-trust__grid { gap: 20px; }
   .v2-feat,
   .v2-tech,
-  .v2-contact__card { padding: 24px; }
+  .v2-contact__card { padding: 24px 20px; }
+  .v2-ai__box { padding: 28px 20px; }
   .v2-partners__grid { grid-template-columns: 1fr; }
   .v2-partners__logo { border-right: 0; border-bottom: 1px solid var(--line); }
   .v2-partners__logo:last-child { border-bottom: 0; }

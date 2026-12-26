@@ -22,8 +22,8 @@
 .hx-hero h1 {
   margin: 0;
   max-width: 14ch;
-  font-size: clamp(2.75rem, 5.2vw, 4.6rem);
-  line-height: 1.02;
+  font-size: clamp(2.25rem, 5.2vw, 4.6rem);
+  line-height: 1.03;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
@@ -255,15 +255,61 @@
 
 @media (max-width: 640px) {
   .hx-hero {
-    padding: 40px 0 36px;
+    padding: 36px 0 32px;
   }
 
   .hx-hero__top {
+    gap: 28px;
     margin-bottom: 32px;
+  }
+
+  .hx-hero__copy p {
+    margin: 18px 0 24px;
+  }
+
+  .stack ul {
+    padding: 0 4px 4px 0;
+  }
+
+  .stack li {
+    padding: 14px 16px;
+    box-shadow: 4px 4px 0 var(--bg-soft);
+  }
+
+  .stack li.stack__core {
+    padding: 16px;
+    box-shadow: 4px 4px 0 var(--primary);
+  }
+
+  .stack__action {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .stack__action--reset {
+    padding: 0 8px;
   }
 
   .hx-hero__certs-list {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hx-hero__certs-list li {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hx-hero__copy .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stack__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }
 

@@ -48,7 +48,9 @@
   .footer__brand { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
-  .footer__top { grid-template-columns: 1fr 1fr; gap: 34px 20px; }
+  .footer { padding: 64px 0 max(24px, env(safe-area-inset-bottom)); }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .footer__col:last-child { grid-column: 1 / -1; }
-  .footer__bottom { flex-direction: column-reverse; }
+  .footer__bottom { flex-direction: column-reverse; text-align: center; }
+  .to-top { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 46px; height: 46px; }
 }
