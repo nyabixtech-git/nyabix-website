@@ -13,8 +13,29 @@
 
 /* ---------- Header ---------- */
 .hd { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.hd__cta { background: var(--primary); color: #111827; border-radius: var(--radius-sm); }
-.hd__cta:hover { background: var(--primary-hover); color: #111827; }
+.hd__cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--primary);
+  color: #111827;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  transition: color 260ms var(--ease), border-color 260ms var(--ease), transform var(--dur-fast) var(--ease);
+}
+.hd__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: #111827;
+  z-index: -1;
+  transition: width 260ms var(--ease);
+}
+.hd__cta:hover { color: #FF8A00; border-color: var(--primary); }
+.hd__cta:hover::before { width: 100%; }
 .hd__link svg { color: var(--secondary); }
 
 /* ---------- Services & Tech Stack ---------- */

@@ -96,7 +96,7 @@ export function AiBand() {
           <div className="v2-ai__copy">
             <h2>{aiBanner.title}</h2>
             <p>{aiBanner.body}</p>
-            <SectionLink href="#contact" className="btn btn--primary">{aiBanner.cta} <Icon name="arrow" size={16} /></SectionLink>
+            <SectionLink href="#contact" className="btn btn--primary">{aiBanner.cta}</SectionLink>
           </div>
           <ul className="v2-ai__list">
             {['AI chat assistants', 'Document and image AI', 'Predictive analytics', 'Workflow automation'].map((t) => (
@@ -266,7 +266,7 @@ export function SolutionsTech() {
           <Reveal variant="left" className="v2-sol__intro">
             <h2>{solutions.title}</h2>
             <p>{solutions.body}</p>
-            <SectionLink href="#contact" className="btn btn--primary">Book a Strategy Call <Icon name="arrow" size={16} /></SectionLink>
+            <SectionLink href="#contact" className="btn btn--primary">Book a Strategy Call</SectionLink>
           </Reveal>
           <div className="v2-sol__tiles">
             {solutions.items.map((s) => (
@@ -442,7 +442,7 @@ export function ContactBand() {
               <label className="pp__consent"><input type="checkbox" required /> I agree to be contacted about this request.</label>
               {error && <p role="alert" className="pp__error">{error}</p>}
               <button className="btn btn--primary" type="submit" disabled={loading}>
-                {loading ? 'Sending...' : 'Send inquiry'} {!loading && <Icon name="arrow" size={16} />}
+                {loading ? 'Sending...' : 'Send inquiry'}
               </button>
             </form>
           )}

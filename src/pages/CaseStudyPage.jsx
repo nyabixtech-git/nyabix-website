@@ -83,7 +83,7 @@ function CaseStudyContent({ slug }) {
             <h1 className="anim" style={{ '--d': '0.2s' }}>{cs.title}</h1>
             <p className="cs-hero__summary anim" style={{ '--d': '0.3s' }}>{cs.summary}</p>
             <div className="cs-hero__ctas anim" style={{ '--d': '0.4s' }}>
-              <a href="#contact" className="btn btn--primary">Discuss Your Project <Icon name="arrow" size={18} /></a>
+              <a href="#contact" className="btn btn--primary">Discuss Your Project</a>
               <a href="#results" className="btn btn--ghost">See the Results</a>
             </div>
           </div>
@@ -187,7 +187,7 @@ function CaseStudyContent({ slug }) {
               <h2>Have a similar project in mind?</h2>
               <p>Tell us about your idea and we'll show you how we'd approach it — free, with no obligation.</p>
             </div>
-            <a href="#contact" className="btn cs-banner__btn">Let's Talk <Icon name="arrow" size={18} /></a>
+            <a href="#contact" className="btn cs-banner__btn">Let's Talk</a>
           </Reveal>
         </div>
       </section>
@@ -308,7 +308,7 @@ function CaseStudyContent({ slug }) {
               <h2>More Case Studies</h2>
             </Reveal>
             <Reveal variant="right">
-              <Link to="/#cases" className="btn btn--outline">View all <Icon name="arrow" size={18} /></Link>
+              <Link to="/#cases" className="btn btn--outline">View all</Link>
             </Reveal>
           </div>
           <div className="cs-more">

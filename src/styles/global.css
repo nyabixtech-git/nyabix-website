@@ -147,26 +147,46 @@ p { margin: 0; max-width: 65ch; }
 /* Keep headings clean single-color (no mid-headline accent spans) */
 .grad-text { color: inherit; }
 
-/* Primary & outline buttons (clean, brisk transitions) */
+/* Primary & outline buttons — architectural left-bar fill sweep */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 0 22px; border-radius: var(--radius-sm); border: 1px solid transparent;
-  font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); line-height: 1.2; white-space: nowrap;
+  min-height: 46px; padding: 0 24px; border-radius: 2px; border: 1px solid transparent;
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); letter-spacing: 0.015em; line-height: 1.2; white-space: nowrap;
+  overflow: hidden; isolation: isolate;
   transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .btn svg { transition: transform var(--dur-fast) var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 .btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--primary); color: #111827; }
-.btn--primary:hover { background: var(--primary-hover); color: #111827; }
+.btn--primary {
+  background: var(--primary);
+  color: #111827;
+  border-color: var(--primary);
+}
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: #111827;
+  z-index: -1;
+  transition: width 260ms var(--ease);
+}
+.btn--primary:hover {
+  color: #FF8A00;
+  border-color: var(--primary);
+}
+.btn--primary:hover::before {
+  width: 100%;
+}
 .btn--ghost, .btn--secondary {
   background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.48);
 }
 .btn--ghost:hover, .btn--secondary:hover {
   background: rgba(255, 255, 255, 0.1); border-color: #fff;
 }
-.btn--outline { background: transparent; color: var(--ink); border-color: var(--line); }
-.btn--outline:hover { border-color: var(--ink); }
+.btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--outline:hover { background: #111827; color: #fff; border-color: #111827; }
 
 /* Subtle scroll reveal (never stuck hidden under reduced motion) */
 .reveal {

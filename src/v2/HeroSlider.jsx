@@ -69,7 +69,7 @@ export default function HeroSlider() {
           <p className="hx-hero__lead">{active.body}</p>
           <div className="hx-hero__actions">
             <SectionLink href="#contact" className="btn btn--primary">
-              {active.primary} <Icon name="arrow" size={16} />
+              {active.primary}
             </SectionLink>
           </div>
         </div>

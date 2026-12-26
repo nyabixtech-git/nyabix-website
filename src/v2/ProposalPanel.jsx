@@ -94,7 +94,7 @@ export default function ProposalPanel({ open, onClose }) {
               <label className="pp__consent"><input type="checkbox" required /> I agree to be contacted about my request.</label>
               {error && <p role="alert" className="pp__error">{error}</p>}
               <button className="btn btn--primary" type="submit" disabled={loading}>
-                {loading ? 'Sending...' : 'Submit'} {!loading && <Icon name="arrow" size={18} />}
+                {loading ? 'Sending...' : 'Submit'}
               </button>
             </form>
             <p className="pp__alt">Prefer to talk? <a href={company.phoneHref}><PhoneSwap /></a></p>

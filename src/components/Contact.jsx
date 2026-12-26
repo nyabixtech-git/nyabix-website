@@ -96,7 +96,7 @@ export default function Contact() {
               <label className="field"><textarea required placeholder=" " rows={4} name="message" /><span>Tell us about your project</span></label>
               {error && <p role="alert" style={{ color: '#b91c1c', fontSize: 14, marginBottom: 12 }}>{error}</p>}
               <button className="btn btn--primary contact__submit" type="submit" disabled={loading}>
-                {loading ? 'Sending...' : 'Send Message'} {!loading && <Icon name="arrow" size={18} />}
+                {loading ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           )}
